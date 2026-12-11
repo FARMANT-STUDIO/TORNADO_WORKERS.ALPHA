@@ -1,2 +1,1 @@
-# TORNADO_WORKERS.ALPHA
-Gerçek zamanlı fırtına takibi, NEXRAD radar, çok oyunculu hortum kovalamaca ve hayatta kalma oyunu. Tarayıcıda çalışır, kurulum gerektirmez.
+Gerçek zamanlı fırtına takibi, hortum kovalamaca ve çok oyunculu hayatta kalma oyunu. Meteorolog, storm chaser, gözcü, vatandaş ve daha fazlası olarak canlı bir fırtına simülasyonunda hayatta kal. NEXRAD radar, 4 harita, araç fiziği, sunucu sistemi ve anti-cheat içerir.
