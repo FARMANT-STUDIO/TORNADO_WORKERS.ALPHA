@@ -53,7 +53,7 @@ button{background:#1d2a35;color:var(--fg);border:1px solid #34475a;border-radius
 <span class="st">Scroll: zoom · Mod: yansıtıcılık/hız</span></div>
 <div id="comp" class="hide"><b>🖥 GÖZCÜ İSTASYONU — hava haritası</b><br><canvas id="cm" width="520" height="347" style="margin-top:6px;border:1px solid #444;cursor:crosshair"></canvas><div class="cb" id="cbx"></div><div class="st" id="cst"></div></div>
 <div id="wx" class="hide"><div style="display:flex;gap:10px"><div><b>🌐 Meteoroloji Haritası</b><br><canvas id="wc" width="520" height="347" style="margin-top:6px;border:1px solid #444"></canvas></div><div id="wl" style="padding-top:22px"></div></div><button onclick="wxClose()" style="margin-top:8px">Kapat</button></div>
-<div id="auth" class="ov"><div class="glass auth"><div class="logo">TORNADO<b>WORKfunction connectRemote(){ useLocal(); return; }ERS</b></div><div class="st">Hortum İşçileri · çok oyunculu hortum simülasyonu</div><input id="u" placeholder="Kullanıcı adı" maxlength="16" autocomplete="username"><input id="p" type="password" placeholder="Şifre" autocomplete="current-password"><div id="err"></div>
+<div id="auth" class="ov"><div class="glass auth"><div class="logo">TORNADO<b>WORKERS</b></div><div class="st">Hortum İşçileri · çok oyunculu hortum simülasyonu</div><input id="u" placeholder="Kullanıcı adı" maxlength="16" autocomplete="username"><input id="p" type="password" placeholder="Şifre" autocomplete="current-password"><div id="err"></div>
 <button class="cta" onclick="auth('login')">GİRİŞ YAP</button><button class="cta b" onclick="auth('reg')">HESAP OLUŞTUR</button><div id="conn" class="st">Bağlanıyor…</div></div></div>
 <div id="menu" class="ov hide"><div class="glass shell"><div class="side"><div class="logo">TORNADO<b>WORKERS</b></div><div class="st" id="who"></div><div id="nav"></div><div style="flex:1"></div><button onclick="location.reload()">⏏ Çıkış Yap</button></div><div class="main" id="mainp"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
@@ -86,7 +86,7 @@ function promptText(nearC){try{let pt=nearC?'Sağ tık: gözcü bilgisayarını 
  if(roleK=='eng'){const bi=(typeof nearBroken==='function'?nearBroken():-1);pt=bi>=0?'E: direği onar':(S&&S.fd&&Wd&&Math.hypot(me.x-Wd.fac.x,me.z-Wd.fac.z)<45?('E (art arda bas): tesisi onar %'+(S.rp||0)):'')}
  return pt||''}catch(e){return ''}}
 window.promptText=promptText;
-let cfg={sens:3,fov:70,vol:.35,gfx:1,invY:false,mmBig:false,tut:false,shadows:true,fps:false,lang:'tr',colorblind:false,mmLayers:{towns:true,warns:true,tor:true,scar:true},wsUrl:''};try{Object.assign(cfg,JSON.parse(localStorage.getItem('tw_cfg')||'{}'))}catch(e){}
+let cfg={sens:3,fov:70,vol:.35,gfx:1,invY:false,mmBig:false,tut:false,shadows:true,fps:false,lang:'tr',colorblind:false,mmLayers:{towns:true,warns:true,tor:true,scar:true}};try{Object.assign(cfg,JSON.parse(localStorage.getItem('tw_cfg')||'{}'))}catch(e){}
 if(!cfg.mmLayers)cfg.mmLayers={towns:true,warns:true,tor:true,scar:true};
 try{if(cfg.colorblind)document.body.style.filter='url(#cb)'}catch(e){}
 
@@ -112,7 +112,7 @@ window.applyGfxPreset=applyGfxPreset;
 
 
 let roleK='cit',myName='',Wd=null,S=null,feed=[],PA=null,TT='feed',playing=false,radarOpen=false,keys={},yaw=0,pitch=0,meId=-1,me={x:0,z:0},clk=0,photos=[],snap=false,cp={ti:'',bd:'',im:-1},dr=false,jy=0,jv=0,cmode='mark',csel=3,sec='play',dset=new Set(),lastDh=0,dk=.3,flash=0,PR=null,zoomH=false,wl='w',watchId=null,lvFrame='',lvKey='',lcap=0;
-let veh=null,vehG=null,vehSpd=0,vehHp=100,vehId=null,carsOwned=[],chaseZoom=8.5,lastEfStage='';
+let veh=null,vehG=null,vehSpd=0,vehHp=100,vehId=null,carsOwned=[],vehFuel=100,chaseZoom=8.5,lastEfStage='';
 let spectateId=null,deathT=0,citGoal={visits:new Set(),shares:0,surv:0},vehState={tire:1,eng:1,lights:false,siren:false,interior:false,handbrake:false},engineGain=null,engineOsc=null;
 let radarMode='ref',radarZoom=1,radarOff={x:0,z:0},photoGal=[],clipBuf=[],mapVariant='default';
 try{photoGal=JSON.parse(localStorage.getItem('tw_photos')||'[]')}catch(e){photoGal=[]}
@@ -359,14 +359,13 @@ function buildStormAnnouncement(){
 function say(t){const b=$('bn');b.textContent=t;b.classList.remove('hide');clearTimeout(say.h);say.h=setTimeout(()=>b.classList.add('hide'),4500)}
 function auth(t){send({t,u:$('u').value,p:$('p').value})}
 function sv(){try{localStorage.setItem('tw_cfg',JSON.stringify(cfg))}catch(e){}if(typeof cam!=='undefined'&&cam){cam.fov=cfg.fov;cam.updateProjectionMatrix()}if(masterGain)masterGain.gain.value=cfg.vol}
-function menu(){const N=[['play','OYNA'],['servers','SUNUCULAR'],['friends','ARKADAŞLAR'],['profile','PROFİL'],['shop','MAĞAZA'],['leader','LİDERLİK'],['settings','AYARLAR'],['about','OYUN HAKKINDA'],['titles','ÜNVANLAR']];
+function menu(){const N=[['play','OYNA'],['friends','ARKADAŞLAR',1],['profile','PROFİL'],['shop','MAĞAZA'],['leader','LİDERLİK'],['settings','AYARLAR'],['about','OYUN HAKKINDA'],['titles','ÜNVANLAR']];
  $('nav').innerHTML=N.map(n=>`<button class="nv ${sec==n[0]?'sel':''} ${n[2]?'soon':''}" onclick="sec='${n[0]}';menu()">${n[1]}${n[2]?'<small>yakında</small>':''}</button>`).join('');
  let h='';if(sec=='play')h=`<h2>MESLEK SEÇ</h2><div class="grid">${Object.keys(ROLES).map(k=>`<div class="rc ${k==roleK?'sel':''}" onclick="roleK='${k}';menu()"><b>${RINFO[k][0]} ${ROLES[k]}</b><div>${RINFO[k][1]}</div></div>`).join('')}</div>
  <h2 style="margin-top:14px">HARİTA</h2>
  <div class="grid">${[['default','🏞 Standart ova'],['coast','🌊 Kıyı'],['mountain','⛰ Dağlık'],['city','🏙 Büyük şehir']].map(([id,n])=>`<div class="rc ${mapVariant==id?'sel':''}" onclick="mapVariant='${id}';try{localStorage.setItem('tw_map',mapVariant)}catch(e){};menu()"><b>${n}</b></div>`).join('')}</div>
  <div id="err2"></div><button class="cta" onclick="play()">OYUNA GİR</button>`;
- if(sec=='friends')h=friendsHTML();
- if(sec=='servers')h=serversHTML();
+ if(sec=='friends')h=`<h2>ARKADAŞLAR</h2><p class="st">Arkadaş listesi henüz aktif değil. Şimdilik sunucu / çevrimdışı botlarla oyna.</p>`;
  if(sec=='leader')h=lbHTML();
  if(sec=='shop')h=shopHTML();
  if(sec=='profile')h=profHTML();
@@ -389,80 +388,8 @@ function menu(){const N=[['play','OYNA'],['servers','SUNUCULAR'],['friends','ARK
 <label><input type="checkbox" ${cfg.mmLayers.tor?'checked':''} onchange="cfg.mmLayers.tor=this.checked;sv()"> Hortum</label>
 <label><input type="checkbox" ${cfg.mmLayers.scar?'checked':''} onchange="cfg.mmLayers.scar=this.checked;sv()"> İz</label>
 <button class="cta b" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">🖥 Tam Ekran</button>
-<div class="st">Uzak WebSocket (ücretsiz kendi sunucun)</div>
-<input id="wsUrl" style="width:100%" placeholder="wss://ornek.fly.dev" value="${esc(cfg.wsUrl||'')}" onchange="cfg.wsUrl=this.value.trim();sv()">
-<button onclick="cfg.wsUrl=(($('wsUrl')||{}).value||'').trim();sv();location.reload()">Kaydet ve yeniden bağlan</button>
-<p class="st">Boş bırak = çevrimdışı bot. Ücretsiz: Fly.io / Render / Railway free tier.</p>
-<p class="st">Otomatik kaydedilir · F5 checkpoint</p>
-<div class="po" style="margin-top:14px;max-height:420px;overflow:auto;line-height:1.45;font-size:13px">
-<h2 style="margin-top:0">📖 UZUN AÇIKLAMA — HER ŞEY</h2>
-
-<b>1) Bu oyun ne?</b><br>
-Tornado Workers, hortum (tornado) kovalama / hayatta kalma simülasyonu. Kasabada meslek seçersin: meteoroloji, gözcü, chaser, vatandaş, haberci, analizci, sağlıkçı, tamirci. Hortum iner, evler yıkılır, sel basar, sen ya uyarır ya kaçar ya fotoğraf çekersin.<br><br>
-
-<b>2) İki oyun modu</b><br>
-• <b>Solo (tek başına)</b> — WebSocket adresini boş bırakırsan veya sunucuya / arkadaşa katılmazsan: <b>botlarla</b> oynarsın. İnternet şart değil. Hesap ve ilerleme bu tarayıcıda saklanır.<br>
-• <b>Gerçek multiplayer</b> — Arkadaşlarınla aynı odada oynamak için küçük bir sunucu programı gerekir (<code>tw-server.js</code>). Bu program açıkken Ayarlar’a WebSocket adresini yazarsın. O zaman <b>bot yok</b>, sadece gerçek oyuncular.<br><br>
-
-<b>3) WebSocket (WS) nedir? Neden lazım?</b><br>
-Tarayıcıdaki HTML dosyası tek başına “internet sunucusu” olamaz. Birinin bilgisayarında (veya ücretsiz bir hostta) <code>node tw-server.js</code> çalışır. Her oyuncu tarayıcıdan bu adrese bağlanır:<br>
-<code>ws://IP:8080</code> veya internette <code>wss://adresin.com</code><br>
-Bağlantı koparsa veya adres yanlışsa multiplayer çalışmaz; oyun otomatik solo+bot’a düşer.<br><br>
-<b>Evde 2 PC:</b> Bir PC’de <code>node tw-server.js</code> → o PC’nin yerel IP’sini öğren (örn. 192.168.1.20) → ikiniz de Ayarlar’a <code>ws://192.168.1.20:8080</code> yazın → Kaydet ve yeniden bağlan.<br>
-<b>Sadece kendi PC test:</b> <code>ws://localhost:8080</code><br>
-<b>İnternetten uzak arkadaş:</b> Sunucuyu Fly.io / Render / Railway free tier’a koy → <code>wss://...</code> adresini paylaş.<br><br>
-
-<b>4) Sunucu kurma / katılma</b><br>
-Menü → <b>SUNUCULAR</b><br>
-• <b>Kur:</b> isim, oyuncu limiti, halka açık / özel, mod açık-kapalı, sohbet, sonsuz açık, katılma seviyesi (Normal / Üst / Yan moderatör). Kurunca 6 haneli <b>oda kodu</b> çıkar.<br>
-• <b>Katıl:</b> kodu yaz. Host simülasyonu çalıştırır; sen gerçek oyuncu olarak girersin.<br>
-• Halka açık odalar listede görünür (aynı WS’e bağlı olanlar).<br><br>
-<b>Yetkiler:</b><br>
-• Normal — oyna + sohbet<br>
-• Üst seviye — komut kullanır, mod yükleyemez<br>
-• Yan moderatör — kick/ban/mod<br>
-• Owner (kuran) — her şey, /close dahil<br><br>
-<b>Komutlar (oyunda Enter):</b><br>
-/kick isim · /ban isim · /say mesaj · /pause · /resume · /close · /limit N · /chat on|off · /mod isim · /unmod isim<br><br>
-
-<b>5) Arkadaş sistemi</b><br>
-Menü → <b>ARKADAŞLAR</b><br>
-• İsim yazınca <b>benzer isimler de</b> çıkar (tam eşleşme şart değil).<br>
-• Liste senin tarayıcında saklanır.<br>
-• 🟢 = o an aynı WebSocket sunucusunda online · ⚪ = listede ama offline<br>
-• Gerçek “online arkadaş” görmek için ikiniz de aynı WS’e bağlı olmalısınız. Steam gibi global değil; sizin sunucunuzdaki oyuncular görünür.<br><br>
-
-<b>6) Kontroller</b><br>
-WASD hareket · Shift koş · Space zıpla · C eğil · Fare bakış (tıklayınca kilit)<br>
-Q telefon · M radar · R yayın/uyarı · E araç bin-in · T araç çağır · F fener · K canlı yayın · V araç iç kamera · J klakson · B sığınak · F5 checkpoint · F6 freecam · Esc menü · Enter sohbet/komut<br>
-Gözcü bilgisayarına sağ tık · Scroll: radar zoom / araçta kamera uzaklığı<br><br>
-
-<b>7) Meslekler (kısa)</b><br>
-Met/Analiz — tesis + radar/uyarı · Gözcü — yerden işaret · Chaser — yaklaş, fotoğraf · Haber — yayın · Sağlık — iyileştir · Tamir — onarım · Vatandaş — hayatta kal, kasaba gez<br><br>
-
-<b>8) Araç / dünya</b><br>
-Mağazadan araba/ATV/kamyon al → oyunda T ile çağır → E ile bin. Hortum, sel, tren, yıkım, ıslak yol, bulut katmanları var. Solo’da botlar da aynı dünyada dolaşır.<br><br>
-
-<b>9) Anti-cheat (sunucuda)</b><br>
-Aşırı hız / ışınlanma / uçma benzeri hareket: önce yetki (rank/owner) kontrolü → şüpheliyse ~2 dk izleme → devam ederse <b>ERROR: 255</b> ile atılma.<br>
-Aşırı kasma/lag sürerse (~20 sn): <b>ERROR 1</b> donma/FPS nedeniyle atılma.<br><br>
-
-<b>10) Kayıt / ilerleme</b><br>
-Hesap, para, XP, fotoğraf galerisi, arkadaş listesi, ayarlar localStorage’da (bu tarayıcı). F5 tur içi checkpoint. Başka tarayıcı/PC = ayrı kayıt (sunucu kalıcı hesap tutmuyorsa).<br><br>
-
-<b>11) Performans</b><br>
-Ayarlar → Düşük / Orta / Yüksek · gölge aç-kapa · FPS sayacı · renk körü palet. Kasarsa grafiği düşür.<br><br>
-
-<b>12) Sık sorunlar</b><br>
-• “Arkadaş ekledim online görünmüyor” → Aynı WS URL + sunucu process açık mı?<br>
-• “Koda katılamıyorum” → Host odayı kurdu mu, kod doğru mu, firewall 8080?<br>
-• “Hâlâ bot var” → Solo’sun; odaya girmeden botlar normaldir.<br>
-• “Telefon açılmıyor” → Hard refresh; Q ile aç, uygulamaya tıkla.<br><br>
-
-<b>13) Dürüst özet</b><br>
-Bu sürüm güçlü bir <b>demo / alpha</b>. Solo keyifli; gerçek MP için <code>tw-server.js</code> şart. Global matchmaking yok — sizin kurduğunuz oda var. GitHub’da “aç-oyna demo” olarak paylaşmaya uygun; “bitmiş MMO” değil.<br>
-</div>`;
- if(sec=='about')h=`<h2>OYUN HAKKINDA</h2><p>Hortum gelmeden önce hazırlan, uyar, fotoğrafla, kaç. Meslek araçları ve satın alınan arabalar aktif.</p><p class="st">WASD · Shift · Space · C · Q telefon · M radar · R · E araç · T çağır · F fener · K yayın · Enter sohbet. Detay: <b>Ayarlar → Uzun açıklama</b>.</p>`;
+<p class="st">Otomatik kaydedilir · Checkpoint: turda C (menü dışı)</p>`;
+ if(sec=='about')h=`<h2>OYUN HAKKINDA</h2><p>Hortum gelmeden önce hazırlan, uyar, fotoğrafla, kaç. Meslek araçları ve satın alınan arabalar aktif.</p><p class="st">WASD hareket · Shift koş · Space zıpla · C eğil · Q telefon · M radar · R yayın · E araç bin/in · F fener · K canlı yayın · Gözcü bilgisayarına sağ tık · Fare: bakış (tıklayınca kilitlenir)</p>`;
  if(sec=='titles')h=titlesHTML();$('mainp').innerHTML=h;$('who').innerHTML='Hoş geldin, <b>'+esc(myName)+'</b>'+(PR?'<br>Sv.'+PR.lv+' · 💰 $'+PR.money:'')}
 const TL=[{"n": "GENEL", "bg": "#3b4754", "bd": "#9fb3c8", "g": null, "t": [["🏁", "İlk Adım", "İlk turunu bitir", 1], ["👁", "Gözlemci", "Bir turda 3 paylaşım yap", 1], ["🏃", "Kaçak", "Hortuma 200 metre yaklaş ve hayatta kal", 1], ["🧳", "Yolcu", "Bir turda 2 farklı kasabaya git", 1], ["💪", "Dayanıklı", "Canın 20'nin altına düşsün ama ölme", 1], ["🔎", "Meraklı", "Radar, gözcü bilgisayarı ve telefonu bir turda hepsini aç", 1], ["🚶", "Yürüyüşçü", "Bir turda toplam 2000 metre yürü", 1], ["📱", "Telefon Bağımlısı", "Bir turda telefonu 10 kere aç", 1], ["⛅", "Hava Durumu Meraklısı", "Meteoroloji haritasını 3 kere aç", 1], ["🤫", "Sessiz", "Bir turda hiç ölmeden, hiç paylaşım yapmadan turu bitir", 1], ["🔦", "Gececi", "Fırtına anında feneri aç ve 30 saniye açık tut", 1], ["📸", "İlk Fotoğraf", "İlk hortum fotoğrafını çek", 1], ["🏘", "Kasaba Turisti", "4 kasabanın hepsini tek turda ziyaret et", 1], ["🛡", "Hayatta Kalan", "3 tur üst üste hayatta kal", 1], ["👟", "Koşucu", "Bir turda 30 saniye boyunca aralıksız koş", 1], ["🦁", "Korkusuz", "Hortum aktifken 1 dakika boyunca dışarıda kal", 1], ["🗺", "Harita Okuru", "Mini haritayı 5 kere açıp kapat", 0], ["🤝", "Sosyal", "Bir turda 5 farklı kişinin yayınını izle", 1], ["💵", "İlk Para", "İlk 100 dolarını kazan", 1], ["⭐", "Yeni Başlayan", "İlk seviyeni atla", 1]]}, {"n": "NADİR", "bg": "#1b4f93", "bd": "#4aa3ff", "g": null, "t": [["🚌", "Taşımacılık", "Gözcü odasından bir kasabaya hiç ölmeden yürü", 0], ["🌩", "Fırtına Fotoğrafçısı", "Bir turda 3 kere kadraj bonuslu fotoğraf çek", 1], ["🚨", "Erken Uyarı", "Hazırlık aşamasındayken doğru uyarı koy", 1], ["📡", "Canlı Yayıncı", "60 saniye yayın yap ve 3 izleyici topla", 1], ["🕊", "Sessiz Kahraman", "Hiç paylaşım yapmadan hayatta kal", 1], ["🌧", "Yağmur Adam", "Yağmur uyarısını doğru koy", 1], ["🧊", "Dolu Avcısı", "Dolu uyarısını doğru koy", 1], ["💨", "Hızlı Kaçış", "Hortum sana 100 metre yaklaşınca 10 saniyede 200 metre uzaklaş", 0], ["🌙", "Gece Nöbeti", "Fırtına sırasında 2 dakika boyunca tesisin dışında kal", 1], ["🩹", "Yardımsever", "Bir turda 1 yaralıyı iyileştir", 1], ["💰", "Para Avcısı", "Bir turda 500 dolar kazan", 1], ["✨", "XP Avcısı", "Bir turda 200 XP kazan", 1], ["🧭", "Doğru Yön", "Hortumun yönünü doğru tahmin edip paylaş", 0], ["📊", "Radar Ustası", "Radarı bir turda 5 kere aç", 1], ["🎞", "Kamera Ustası", "Bir turda 5 fotoğraf çek", 1], ["🚸", "Yol Gösteren", "Bir turda 2 kişiye güvenli yolu söyle ve onlar kurtulsun", 0], ["👀", "Fırtına İzleyici", "Hortumu 5 dakika boyunca gözünle takip et", 0], ["🌉", "Köprü Geçişi", "Bir turda nehirdeki köprüden 3 kere geç", 0], ["🏢", "Tesis Ziyaretçisi", "Bir turda tesise 3 kere gir çık", 1], ["🥉", "İlk Seviye 3", "Herhangi bir meslekte seviye 3'e ulaş", 1]]}, {"n": "SIRA DIŞI", "bg": "#592a87", "bd": "#c27bff", "g": null, "t": [["🎯", "Hortum Avcısı", "Hortuma 130 metreden yakın dur ve 10 saniye ölme", 1], ["🔮", "Kusursuz Tahmin", "Son tahminin doğru olsun ve hiç yanlışın olmasın", 1], ["🖌", "Harita Ressamı", "8 uyarı koy, hepsi doğru çıksın", 1], ["📢", "Fırtına Habercisi", "Hortum sana gelirken yayın yap ve ölme", 1], ["🧠", "EF Uzmanı", "3 tur üst üste EF tahminini doğru yap", 1], ["⚡", "Yıldırım Hızı", "Hortumdan 50 metre kaçış yap ve hayatta kal", 0], ["👑", "Gözcü Kralı", "Bir turda 12 uyarının tamamını kullan", 1], ["🔴", "Canlı Efsane", "Bir yayında 15 izleyiciye ulaş", 1], ["🖼", "Fotoğraf Ustası", "Bir fotoğraftan 500 dolardan fazla kazan", 1], ["🪨", "Enkazdan Kaçan", "Uçan enkaza 3 kere çarpmadan kurtul", 0], ["🌑", "Karanlıkta Kalan", "Fırtına sırasında fener olmadan 2 dakika hayatta kal", 1], ["🐺", "Tek Başına", "Takımında kimse yokken bir turu tek başına bitir", 0], ["⏱", "Hızlı Analiz", "Analiz yaptıktan 10 saniye sonra hortum dediğin yere varsın", 0], ["🏰", "Kasaba Koruyucusu", "Bir kasabayı hortumdan hiç hasarsız kurtar", 0], ["🚀", "Sprint Ustası", "Sprint ile 1000 metre koş", 1], ["🧘", "Zamanlama Ustası", "Hortum tam geçerken 5 saniye boyunca hareketsiz kal ve ölme", 1], ["🔁", "İki Kasaba", "Aynı turda 2 kasabada da uyarı ver", 1], ["🎥", "Yayın Maratonu", "Bir turda toplam 3 dakika yayın yap", 1], ["📝", "Hasar Raportörü", "Bir turda 5 farklı hasarlı evi paylaş", 1], ["🥈", "Seviye 4", "Herhangi bir meslekte seviye 4'e ulaş", 1]]}, {"n": "KURTARICI", "bg": "#1d6b3b", "bd": "#4cd97b", "g": null, "t": [["😇", "Koruyucu Melek", "Bir turda 3 yaralıyı iyileştir", 1], ["🚩", "Tahliye Lideri", "Senin uyarınla 5 kişi kurtulsun", 0], ["⛑", "Son Sığınak", "Tesis yıkılırken ölme ve 2 kişiyi kurtar", 0], ["💔", "Fedakar", "Birini kurtarırken kendin öl", 0], ["🏥", "Sağlık Ekibi", "Bir turda 5 kişiyi iyileştir", 1], ["🛣", "Yol Açan", "Tehlikeli yoldan kaçan 3 kişiyi güvenli yola yönlendir", 0], ["🧱", "Enkaz Kurtarıcısı", "Yıkılan evden 2 kişiyi çıkar", 0], ["🕯", "Sakinleştirici", "Hortum sırasında 3 kişiyi sakinleştir, yani onlara uyarı gönder ve onlar kurtulsun", 0], ["🪢", "Köprü Kurtarma", "Köprüde mahsur kalan 1 kişiyi kurtar", 0], ["🔭", "Gece Kurtarma", "Gece, fırtına sırasında 1 kişiyi kurtar", 0], ["⛺", "Çadır Kurucu", "Sağlık çadırı kur ve 3 kişiyi orada iyileştir", 1], ["🔧", "Tesis Kurtarıcısı", "Yıkılan tesisi tamir edip meslekleri tekrar aç", 1], ["🚰", "Su Taşıyan", "Fırtınadan sonra 3 kişiye yardım et", 0], ["🧰", "İlk Yardım Ustası", "10 tur boyunca toplam 20 kişiyi iyileştir", 1], ["🛖", "Güvenli Bölge", "Güvenli bölge oluştur ve 4 kişi oraya sığınsın", 0], ["⏳", "Son Dakika", "Hortum 10 metre yakındayken birini kurtar", 0], ["🫂", "Takım Oyuncusu", "Bir turda hiç tek başına oynama, hep birinin yanında ol ve turu bitir", 0], ["👂", "Herkesi Dinleyen", "Bir turda 3 farklı mesleğin yayınını dinleyip ona göre hareket et", 0], ["🧒", "Kayıp Çocuk", "Kasabada kaybolan bir oyuncuyu bul ve güvenli bölgeye götür", 0], ["🦸", "Kahraman", "Bir turda hem iyileştir, hem uyarı ver, hem kurtar, hem de hayatta kal", 0]]}, {"n": "HAYALPEREST", "bg": "#a0620a", "bd": "#ffd54a", "g": "#4a2c00", "t": [["🌀", "Hortumun Gözü", "Chaser ile çekirdeğe gir, fotoğraf çek, sağ çık", 0], ["🌪", "Fırtına Efsanesi", "Aynı turda doğru tahmin + doğru uyarı + 10 izleyici + hayatta kal", 0], ["🎖", "Fırtına Komutanı", "Bir turda bütün sunucuyu senin alarmınla hareket ettir", 0], ["☄", "Kıyamet Yayını", "Kıyamet Yayını ile 20 izleyiciye ulaş", 0], ["♾", "Ölümsüz", "EF5 hortumunda hiç hasar almadan turu bitir", 1], ["⚔", "Tek Kişilik Ordu", "Tek başına bir kasabayı tamamen tahliye et", 0], ["🕰", "Zaman Bükücü", "Hortumu yavaşlatıp bir kasabayı kurtar", 0], ["🪄", "Geleceği Gören", "Analizci olarak 3 tur üst üste gelecek tahminin tam doğru çıksın", 0], ["🌐", "Harita Tanrısı", "Bir turda haritadaki herkesin yerini doğru tahmin et", 0], ["💃", "Fırtına Dansı", "Hortumun etrafında 30 saniye boyunca ölmeden dön", 1], ["🏅", "Efsane Kurtarıcı", "Bir turda 10 kişiyi kurtar", 0], ["📷", "Yıldırım Çarpması", "Fırtına sırasında şimşek çakarken fotoğraf çek", 0], ["🏜", "Kayıp Şehir", "Haritanın en uzak köşesine git ve hortumu oradan izle", 1], ["🗿", "Sessiz Efsane", "Hiç konuşmadan, hiç yayın yapmadan 5 tur üst üste hayatta kal", 1], ["💎", "Para Kralı", "Bir turda 2000 dolar kazan", 1], ["🥇", "Seviye 5 Ustası", "Bir meslekte seviye 5'e ulaş", 1], ["🎭", "Bütün Meslekler", "8 mesleğin hepsinde en az 1 tur oyna ve hepsinde hayatta kal", 1], ["💯", "100 Tur", "Toplam 100 tur oyna", 1], ["🏆", "Fırtına Avcısı Kralı", "10 tur boyunca her turda hortum fotoğrafı çek", 1], ["🌟", "Tornado Workers Efsanesi", "Bütün Hayalperest ünvanlarının yarısını topla", 1]]}],TNAME=TL.flatMap(c=>c.t.map(q=>q[1]));
 function titlesHTML(){const own=new Set((PR&&PR.tt)||[]);let id=0,h='<h2>ÜNVANLAR</h2><div class="st">Kazanılan: '+own.size+'/100 · 🔒 kazanılabilir · ⏳ takibi henüz yapılmadı</div>';
@@ -1214,7 +1141,6 @@ addEventListener('keydown',e=>{if(!e.key)return;const k=e.key.toLowerCase();cons
   let best=null,bd=18;if(Wd&&Wd.houses)Wd.houses.forEach(h=>{const d=Math.hypot(me.x-h.x,me.z-h.z);if(d<bd){bd=d;best=h}});
   if(best){me.x=best.x;me.z=best.z;shelterCD=8;say(t('shelter')+' · 8 sn koruma');send({t:'ui',k:'shelter'})}
   else say('Yakında sığınak (ev) yok')}
- if(k==='enter'&&playing&&(isHost||roomCode)){const line=prompt('Sohbet / komut ( / ile komut )');if(line){if(line.startsWith('/')){if(isHost&&typeof handleServerCmd==='function')handleServerCmd(myName,line);else if(isHost&&window.handleServerCmd)window.handleServerCmd(myName,line);else TWBus.send({t:'cmd',code:roomCode,u:myName,line})}else if(chatEnabled){TWBus.send({t:'chat',code:roomCode,u:myName,tx:line.slice(0,120)});say('💬 '+myName+': '+line)}else say('Sohbet kapalı')}}
  if(k=='j'&&veh&&veh.in){try{ensureAudio();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=380;g.gain.value=.08*cfg.vol;o.connect(g);g.connect(masterGain);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.25);o.stop(AC.currentTime+.26);say('📯 Klakson')}catch(e){}}
  if(k=='f5'&&S&&S.al){try{e.preventDefault();localStorage.setItem('tw_ckpt',JSON.stringify({x:me.x,z:me.z,role:roleK,name:myName,ph:S.ph,tm:S.tm}));say('💾 Checkpoint kaydedildi')}catch(err){}}
 
@@ -1230,8 +1156,7 @@ $('g').addEventListener('mousedown',e=>{dr=true;if(e.button==2)zoomH=true});addE
 $('g').addEventListener('click',()=>{if(playing&&!(typeof uiOpen==="function"?uiOpen:window.uiOpen)()&&document.pointerLockElement!=$('g'))$('g').requestPointerLock()});
 $('g').addEventListener('contextmenu',e=>{e.preventDefault();if(playing&&S&&S.al&&roleK=='spot'&&!S.fd&&!(typeof uiOpen==="function"?uiOpen:window.uiOpen)()&&Math.hypot(me.x-(Wd.fac.x+20),me.z-(Wd.fac.z+13))<10)compOpen()});
 /* ağ */
-function makeLocal(opts){opts=opts||{};const useBots=opts.bots!==false&&!opts.noBots;
-
+function makeLocal(){
 const mv=window.mapVariant||'default';
 const WW=mv==='city'?2200:mv==='coast'?2000:1800,WH=mv==='mountain'?1400:mv==='city'?1600:1200;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),R=(a,b)=>a+Math.random()*(b-a);
@@ -1352,7 +1277,7 @@ let G={phase:'prep',timer:120,tor:null,fc:[],cells:[],warns:[],feed:[]},clock=0,
 const inFac=c=>Math.abs(c.x-W.fac.x)<W.fac.w/2&&Math.abs(c.z-W.fac.z)<W.fac.h/2;
 const near=o=>W.towns.reduce((a,b)=>dist(a,o)<dist(b,o)?a:b).n;
 const fmt=s=>(s/60|0)+':'+String(s%60|0).padStart(2,'0');
-const send=(c,o)=>c.cb&&c.cb({data:JSON.stringify(o)});const all=o=>{cs.forEach(c=>c.u&&send(c,o));try{if(window._mpBroadcast)window._mpBroadcast(o)}catch(e){}};
+const send=(c,o)=>c.cb&&c.cb({data:JSON.stringify(o)});const all=o=>cs.forEach(c=>c.u&&send(c,o));
 function post(c,text,x){if(c&&c.rs)c.rs.posts++;G.feed.unshift({who:c.u||'Sistem',role:c.role||'cit',text,t:fmt(clock),...x});G.feed.length=Math.min(G.feed.length,60);all({t:'feed',f:G.feed})}
 function spawn(c){c.alive=true;c.hp=100;c.rs=newRs();c.pt=undefined;if(c.role=='met'||c.role=='spot'||c.role=='anal'){const f=W.fac;c.x=f.x+(c.role=='spot'?1:-1)*R(6,18);c.z=f.z+R(-6,10)}else if(c.role=='news'&&W.studio){c.x=W.studio.x+R(-6,6);c.z=W.studio.z+R(-4,4)}else{const t=W.towns[Math.random()*W.towns.length|0];c.x=t.x+R(-80,80);c.z=t.z}c.hx=c.x;c.hz=c.z;send(c,{t:'respawn',x:c.x,z:c.z})}
 const GR=9.8;
@@ -1532,7 +1457,7 @@ function newRound(){W.houses.forEach(h=>{h.m=0;h.dm=0});W.td.fill(0);W.rd.fill(0
  if(Math.random()<.6){const tg2=W.towns[Math.random()*W.towns.length|0],an2=Math.random()*6.28,x2=Math.min(Math.max(tg2.x-Math.cos(an2)*520,80),WW-80),z2=Math.min(Math.max(tg2.z-Math.sin(an2)*520,80),WH-80);const ef2=Math.max(1,Math.min(5,ef+(Math.random()<.35?0:-1)));const ty2=['cone','stovepipe','wedge','rope','multi'][Math.random()*5|0];const KK2={rope:[.5,.55],stovepipe:[1.05,1],cone:[1,1],wedge:[1.3,1.35],multi:[1.05,1.1]}[ty2]||[1,1];G.tor2={x:x2,z:z2,ef:ef2,ty:ty2,form:0,stage:'wallcloud',sub:[],sat:null,kc:KK2[0],kw:KK2[1],c0:EFC[ef2-1],w0:EFW[ef2-1],core:EFC[ef2-1]*.15,wind:EFW[ef2-1]*.15,spd:SPD[ef2-1]*(.85+shear/45)*spdMul,life:life*.9,t:0,base:Math.atan2(tg2.z-z2,tg2.x-x2),meso:0,spin:1};all({t:'banner',m:'⚠️ İkinci süper hücre tespit edildi!'})}
  cs.forEach(c=>{if(c.in)spawn(c)});G.wxb={};W.towns.forEach(t=>{G.wxb[t.n]={t:R(22,34),d:R(15,25),p:R(1004,1014),c:Math.round(cape*(.7+Math.random()*.5)),s:+(shear*(.8+Math.random()*.4)).toFixed(1),w:R(3,10),a:R(0,6.28)}});cs.forEach(c=>{c.live=0});all({t:'reset'});all({t:'feed',f:[]});
  all({t:'banner',m:outbreak?`☠️ SUPER OUTBREAK #${G.roundN} · CAPE ${G.cape} · Hazırlık ${timer}s · Hortum ~20 dk`:`Tur #${G.roundN} · CAPE ${G.cape} · Shear ${G.shear} · Tip: ${ty}`})}
-function tick(dt){if(typeof srvPaused!=='undefined'&&srvPaused)return;clock+=dt;const T=G.tor;flyStep(dt);cs.forEach(c=>{if(!c.live)return;if(!c.alive||!c.in){c.live=0;return}if(c.rs){c.rs.liveT+=dt;c.rs.maxV=Math.max(c.rs.maxV,[...cs].filter(o=>o.watch==c.id).length)}c.lvT=(c.lvT||0)+dt;if(c.lvT>=10){c.lvT=0;const v=[...cs].filter(o=>o.watch==c.id).length;award(c,3+v*2,5+v*5,'','liv')}});
+function tick(dt){clock+=dt;const T=G.tor;flyStep(dt);cs.forEach(c=>{if(!c.live)return;if(!c.alive||!c.in){c.live=0;return}if(c.rs){c.rs.liveT+=dt;c.rs.maxV=Math.max(c.rs.maxV,[...cs].filter(o=>o.watch==c.id).length)}c.lvT=(c.lvT||0)+dt;if(c.lvT>=10){c.lvT=0;const v=[...cs].filter(o=>o.watch==c.id).length;award(c,3+v*2,5+v*5,'','liv')}});
  cs.forEach(c=>{const r=c.rs;if(!c.in||!c.alive||!r)return;r.minHp=Math.min(r.minHp,c.hp);if(c.hp<20)r.low=1;W.towns.forEach(t=>{if(Math.hypot(c.x-t.x,c.z-t.z)<130)r.towns.add(t.n)});const inF=inFac(c);if(r.inF!==null&&r.inF!==inF)r.facTrans++;r.inF=inF;
   if(G.phase=='storm'&&T.form>=1){const d=dist(c,T),vs=clock-(c.pt||0)>.3?0:(c.vs||0);r.minD=Math.min(r.minD,d);if(!inF)r.outT+=dt;if(c.torch)r.torchT+=dt;else r.darkT+=dt;if(d<130)r.near130+=dt;if(c.live&&d<150)r.liveNear+=dt;if(d>T.core*1.2&&d<T.wind*.9)r.dance+=dt;if(vs<.5&&d<T.wind)r.still+=dt;if(Math.min(c.x,WW-c.x)<150&&Math.min(c.z,WH-c.z)<150)r.corner=1}
   c.ck=(c.ck||0)+1;if(c.ck>=10){c.ck=0;chk(c)}});
@@ -1633,7 +1558,7 @@ function authCheck(t,u,p){if(!/^[A-Za-z0-9_]{3,16}$/.test(u))return 'Kullanıcı
 function loadProg(u){try{const all_=JSON.parse(localStorage.getItem('hw_prog')||'{}');let a=all_[u];if(a&&a.v!==2){a.money=Math.max(0,(a.money||0)-500);a.v=2}return Object.assign({v:2,xp:0,money:1200,st:{},own:[],eq:{shirt:'',hat:''},tt:[]},a||{})}catch(e){return{v:2,xp:0,money:1200,st:{},own:[],eq:{shirt:'',hat:''},tt:[]}}}
 function persist(c){if(!c.prog||!c.u)return;try{const a=JSON.parse(localStorage.getItem('hw_prog')||'{}');a[c.u]=c.prog;localStorage.setItem('hw_prog',JSON.stringify(a))}catch(e){}}
 function handle(c,m){
-  if(m.t=='reg'||m.t=='login'){const u=String(m.u||'').trim(),p=String(m.p||'');if(c.remote){/* misafir MP */if(!/^[A-Za-z0-9_]{3,16}$/.test(u))return send(c,{t:'err',m:'Geçersiz isim'});if([...cs].some(o=>o.u==u))return send(c,{t:'err',m:'İsim kullanımda'});c.u=u;c.prog=loadProg(u);send(c,{t:'ok',u,world:{WW,WH,river:W.river,mts:W.mts,lakes:W.lakes,roads:W.roads,towns:W.towns,fac:W.fac,houses:W.houses.map(h=>[h.x,h.z,h.w,h.d,h.h,h.ty,h.c,h.f]),trees:W.trees,rocks:W.rocks,poles:W.poles,wires:W.wires,sirens:W.sirens||[],props:W.props||[],studio:W.studio||null},snap:snapMsg()});post({},'👋 '+u+' (MP) katıldı');send(c,{t:'prog',p:progMsg(c)});return}const e=authCheck(m.t,u,p);if(e)return send(c,{t:'err',m:e});if([...cs].some(o=>o.u==u))return send(c,{t:'err',m:'Bu hesap zaten açık'});c.u=u;c.prog=loadProg(u);send(c,{t:'ok',u,world:{WW,WH,river:W.river,mts:W.mts,lakes:W.lakes,roads:W.roads,towns:W.towns,fac:W.fac,houses:W.houses.map(h=>[h.x,h.z,h.w,h.d,h.h,h.ty,h.c,h.f]),trees:W.trees,rocks:W.rocks,poles:W.poles,wires:W.wires,sirens:W.sirens||[],props:W.props||[],studio:W.studio||null},snap:snapMsg()});post({},'👋 '+u+' katıldı');send(c,{t:'prog',p:progMsg(c)})}
+  if(m.t=='reg'||m.t=='login'){const u=String(m.u||'').trim(),p=String(m.p||'');const e=authCheck(m.t,u,p);if(e)return send(c,{t:'err',m:e});if([...cs].some(o=>o.u==u))return send(c,{t:'err',m:'Bu hesap zaten açık'});c.u=u;c.prog=loadProg(u);send(c,{t:'ok',u,world:{WW,WH,river:W.river,mts:W.mts,lakes:W.lakes,roads:W.roads,towns:W.towns,fac:W.fac,houses:W.houses.map(h=>[h.x,h.z,h.w,h.d,h.h,h.ty,h.c,h.f]),trees:W.trees,rocks:W.rocks,poles:W.poles,wires:W.wires,sirens:W.sirens||[],props:W.props||[],studio:W.studio||null},snap:snapMsg()});post({},'👋 '+u+' katıldı');send(c,{t:'prog',p:progMsg(c)})}
   if(!c.u)return;
   if(m.t=='buy'){const it=SHOP[m.id],p=c.prog;if(!it||!p||p.own.includes(m.id))return send(c,{t:'err',m:'Satın alınamaz'});if(p.money<it.p)return send(c,{t:'err',m:'Yetersiz para'});p.money-=it.p;p.own.push(m.id);persist(c);send(c,{t:'prog',p:progMsg(c)});send(c,{t:'banner',m:'🛒 Satın alındı: '+it.n})}
   if(m.t=='vpole'&&typeof m.i==='number'&&W.poles[m.i]&&!W.pk[m.i]){const s=m.s||50;if(s>=40){W.pk[m.i]=1;G.ev.push(['k',m.i,0,0,0,0]);W.wires.forEach((w,wi)=>{if(!W.wk[wi]&&(w[0]==m.i||w[1]==m.i)){W.wk[wi]=1;G.ev.push(['w',wi,0,0,0,0])}});all({t:'banner',m:s>=70?'⚡ Direk yıkıldı!':'⚡ Direk hasar aldı'})}}
@@ -1650,48 +1575,7 @@ function handle(c,m){
   if(m.t=='join'){if(!ROLES[m.role])return;if((m.role=='met'||m.role=='spot'||m.role=='anal')&&W.fac.dead)return send(c,{t:'err',m:'Tesis yıkıldı, bu tur uzman/gözcü olunamaz'});c.role=m.role;c.in=true;spawn(c);if(G.phase=='storm'&&m.role!='met')send(c,{t:'banner',m:'Tur sürüyor, hayattasın ama dikkat!'});}
   if(m.t=='leave'){c.in=false;c.live=0}
   if(!c.in||!c.alive)return;
-  if(m.t=='pos'){const nx=Math.min(Math.max(+m.x||0,0),WW),nz=Math.min(Math.max(+m.z||0,0),WH);
-  // --- Anti-cheat / lag inceleme ---
-  c._ac=c._ac||{flags:0,flagT:0,softUntil:0,lagN:0,lagT:0,lastOk:clock,suspect:0};
-  const ac=c._ac;
-  if(c.pt!==undefined){
-   const dtt=Math.max(.04,clock-c.pt),d=Math.hypot(nx-c.x,nz-c.z),spd=d/dtt;
-   // rank / owner mu? (host ve bot muaf)
-   const isOwner=c.u&&typeof myName!=='undefined'&&c.u===myName&&typeof isHost!=='undefined'&&isHost;
-   const isPriv=isOwner||c.bot||c._rank==='owner'||c._rank==='comod';
-   // uçma / ışınlanma / aşırı hız (yürüme ~6-12, araç ~40 birim/sn üstü şüphe)
-   const maxWalk=18,maxVeh=55;
-   const weird=spd>maxVeh||d>80||(m.y!=null&&+m.y>6&&!c.bot);
-   if(weird&&!isPriv){
-    ac.flags++;ac.flagT=clock;ac.suspect=1;
-    // 1) izinler zaten bakıldı (priv değil)
-    // 2) ilk 2 dk sadece izle / yumuşak düzelt
-    if(clock-(ac.softUntil||0)<0){/* soft period */}
-    else if(ac.flags===1){ac.softUntil=clock+120;send(c,{t:'banner',m:'⚠ Sistem: sıradışı hareket izleniyor (2 dk)'});}
-    else if(ac.flags>=3&&clock-(ac.softUntil||0)>120){
-     // kapsamlı: tekrar varsa at
-     send(c,{t:'ac_kick',code:255,m:'ERROR: 255\nOyun nedenli kaynakla sunucudan atıldın, sistemin\'de sıradışı bir kaynak veya hile tespit edildi.'});
-     try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'kick',code:roomCode,u:c.u,reason:255}))}catch(e){}
-     c.in=false;c.alive=false;post({},'⛔ AC: '+c.u+' atıldı (255)');
-     return;
-    }
-    // pozisyonu reddet — eski konumda tut
-    c.pt=clock;return;
-   }
-   if(c.rs&&d<40){c.vs=spd;c.rs.walk+=d;if(spd>8.8){c.rs.sprintM+=d;c.rs.sr+=dtt;c.rs.sprintBest=Math.max(c.rs.sprintBest,c.rs.sr)}else c.rs.sr=0}
-   // lag: çok seyrek paket
-   if(dtt>1.5){ac.lagN++;ac.lagT=ac.lagT||clock;
-    if(ac.lagN>=1&&clock-(ac.lagT)<20){/* 20 sn bekle */}
-    if(ac.lagN>=4&&clock-(ac.lagT)>20){
-     send(c,{t:'ac_kick',code:1,m:'ERROR 1 : oyun nedenli kaynaklı donma / fps sorunu nedeniyle oyundan atıldın.'});
-     try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'kick',code:roomCode,u:c.u,reason:1}))}catch(e){}
-     c.in=false;c.alive=false;post({},'⛔ AC: '+c.u+' atıldı (lag)');
-     return;
-    }
-   }else if(dtt<.5){ac.lagN=Math.max(0,ac.lagN-1);if(ac.lagN===0)ac.lagT=0}
-  }
-  ac.lastOk=clock;c.pt=clock;c.x=nx;c.z=nz;c.ry=+m.ry||0
-}
+  if(m.t=='pos'){const nx=Math.min(Math.max(+m.x||0,0),WW),nz=Math.min(Math.max(+m.z||0,0),WH);if(c.pt!==undefined&&c.rs){const dtt=Math.max(.04,clock-c.pt),d=Math.hypot(nx-c.x,nz-c.z);if(d<40){c.vs=d/dtt;c.rs.walk+=d;if(c.vs>8.8){c.rs.sprintM+=d;c.rs.sr+=dtt;c.rs.sprintBest=Math.max(c.rs.sprintBest,c.rs.sr)}else c.rs.sr=0}}c.pt=clock;c.x=nx;c.z=nz;c.ry=+m.ry||0}
   if(m.t=='heal'&&c.role=='medic'&&clock-(c.hc??-99)>=4){let b=null,bd=5;cs.forEach(o=>{if(o!==c&&o.in&&o.alive&&o.hp<100){const d=dist(c,o);if(d<bd){bd=d;b=o}}});if(!b)return send(c,{t:'banner',m:'Yakında yaralı yok'});c.hc=clock;b.hp=Math.min(100,b.hp+35);send(b,{t:'banner',m:'💚 '+c.u+' seni iyileştirdi'});c.rs.heals++;award(c,15,40,'heal')}
   if(m.t=='tent'&&c.role=='medic'&&clock-(c.tc??-99)>=45){c.tc=clock;G.tents=G.tents.filter(t=>t.by!=c.id);G.tents.push({x:c.x,z:c.z,t:40,by:c.id,h:new Set()});all({t:'banner',m:'⛺ Sağlık çadırı kuruldu: '+near(c)+' — '+c.u})}
   if(m.t=='repair'&&c.role=='eng'&&clock-(c.rc??-99)>=.5){c.rc=clock;
@@ -1722,14 +1606,12 @@ function botStep(dt){const T=G.tor;cs.forEach(b=>{if(!b.bot||!b.alive)return;con
  if(tx==null&&sp){if(b.wx==null||Math.random()<.02||Math.hypot(b.wx-b.x,b.wz-b.z)<4){b.wx=b.hx+R(-90,90);b.wz=b.hz+R(-40,40)}tx=b.wx;tz=b.wz}
  const l=Math.hypot((tx||b.x)-b.x,(tz||b.z)-b.z);if(sp&&l>2){b.x=Math.min(Math.max(b.x+(tx-b.x)/l*sp*dt,0),WW);b.z=Math.min(Math.max(b.z+(tz-b.z)/l*sp*dt,0),WH)}
  b.cd-=dt;if(act&&b.cd<=0){if(b.role=='spot'&&inFac(b)){b.cd=18;handle(b,{t:'warn',x:T.x+Math.cos(T.base)*100,z:T.z+Math.sin(T.base)*100,k:1+(Math.random()*3|0)})}else if(b.role=='chase'&&d<420){b.cd=12;handle(b,{t:'share',k:'photo'})}else if(b.role=='met'&&inFac(b)&&Math.random()<.4){b.cd=22;handle(b,{t:'bcast'})}else if(b.role=='anal'&&inFac(b)&&Math.random()<.35){b.cd=25;handle(b,{t:'analyze'})}}})}
-if(useBots){['met','spot','chase','chase','cit','cit','medic','eng'].forEach((r,i)=>{const b={bot:true,id:nid++,u:NM[i],role:r,in:true,x:0,z:0,hp:100,alive:false,bc:0,cd:R(5,15),stay:Math.random()<.55,dumb:Math.random()<.35};cs.add(b);spawn(b)});setInterval(()=>botStep(.1),100)}
-return {add(cb,meta){const c={cb,id:nid++,in:false,x:0,z:0,hp:100,alive:false,bc:0,remote:!!(meta&&meta.remote),u:meta&&meta.u};cs.add(c);return m=>handle(c,m)},_cs:cs}}
+['met','spot','chase','chase','cit','cit','medic','eng'].forEach((r,i)=>{const b={bot:true,id:nid++,u:NM[i],role:r,in:true,x:0,z:0,hp:100,alive:false,bc:0,cd:R(5,15),stay:Math.random()<.55,dumb:Math.random()<.35};cs.add(b);spawn(b)});
+setInterval(()=>botStep(.1),100);
+return {add(cb){const c={cb,id:nid++,in:false,x:0,z:0,hp:100,alive:false,bc:0};cs.add(c);return m=>handle(c,m)}}}
 class LocalWS{constructor(cb){this.readyState=1;this.h=LOCAL.add(cb)}send(s){this.h(JSON.parse(s))}}
 
 const onMsg=ev=>{const m=JSON.parse(ev.data);
- if(m.t==='ac_kick'){playing=false;say(m.m||('ERROR: '+(m.code||'?')));alert(m.m||'Sunucudan atıldın');try{toMenu()}catch(e){}return}
- if(m.t==='kick'&&(m.u===myName||!m.u)){playing=false;const msg=m.reason===255?('ERROR: 255\nOyun nedenli kaynakla sunucudan atıldın, sistemin\'de sıradışı bir kaynak veya hile tespit edildi.'):m.reason===1?('ERROR 1 : oyun nedenli kaynaklı donma / fps sorunu nedeniyle oyundan atıldın.'):(m.m||'Sunucudan atıldın');say(msg);alert(msg);try{toMenu()}catch(e){}return}
-
  if(m.t=='prog'){PR=m.p;if(!$('menu').classList.contains('hide'))menu()}if(m.t=='rw')toast(m.m);if(m.t=='title')toast('🏅 Ünvan kazandın: '+TNAME[m.id-1]);if(m.t=='err'){if(Wd)say(m.m);$('err').textContent=m.m;if($('err2'))$('err2').textContent=m.m;if(playing&&/yıkıldı/.test(m.m))toMenu()}
  if(m.t=='frame'&&m.id==watchId){lvFrame=m.im;const e=$('lvimg');if(e)e.src=m.im}if(m.t=='reset'){restoreAll();window._sirenWarnOn=false;try{setProxSiren(0)}catch(e){}}if(m.t=='ok'){myName=m.u;build(m.world);applySnap(m.snap);$('auth').classList.add('hide');$('menu').classList.remove('hide');$('who').textContent='Hoş geldin, '+m.u;menu()}
  if(m.t=='respawn'){me.x=m.x;me.z=m.z;jy=0;$('dead').classList.add('hide')}
@@ -1749,244 +1631,8 @@ const onMsg=ev=>{const m=JSON.parse(ev.data);
   if(S&&S.ph==='storm'&&m.ph==='end'&&photos.length){const best=photos.reduce((a,b)=>(b.score||0)>(a.score||0)?b:a,photos[0]);if(best&&(best.score||0)>=40){say('🏆 Turun en iyi fotoğrafı! Skor '+best.score);try{send({t:'share',k:'photo',yaw:yaw})}catch(e){}}}
   const _phWas=S&&S.ph;S=m;S.ps.forEach(p=>{if(p[1]==myName)meId=p[0]});try{if(window.TWMod&&_phWas!==S.ph)window.TWMod.emit('phase',{ph:S.ph,tm:S.tm})}catch(e){}(S.ev||[]).forEach(doEv);applyHm(S.hm)
   if(S.rad==null){if(radarOpen)tr();wxClose()}if(!S.al&&!$('comp').classList.contains('hide'))compClose()}};
-
-/* ========== MULTIPLAYER: Arkadaşlar + Sunucular ========== */
-let friendsList=[];try{friendsList=JSON.parse(localStorage.getItem('tw_friends')||'[]')}catch(e){friendsList=[]}
-let serverCfg={name:'Benim Sunucum',max:8,pub:true,mods:false,chat:true,level:'normal',infinite:true,code:''};
-let myRank='player'; // owner | comod | upper | player
-let roomCode='',isHost=false,srvPaused=false,chatEnabled=true;
-const fuzz=(a,b)=>{a=String(a||'').toLowerCase();b=String(b||'').toLowerCase();if(!b)return true;if(a.includes(b)||b.includes(a))return true;let i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j])j++;i++}return j>=Math.min(3,b.length)||(b.length>=2&&a.includes(b.slice(0,2)))}
-function saveFriends(){try{localStorage.setItem('tw_friends',JSON.stringify(friendsList.slice(0,50)))}catch(e){}}
-function addFriend(name){name=String(name||'').trim();if(!name||name===myName)return say('Geçersiz');if(friendsList.some(f=>f.toLowerCase()===name.toLowerCase()))return say('Zaten listede');friendsList.push(name);saveFriends();say('➕ Arkadaş: '+name);if(sec==='friends')menu()}
-function remFriend(name){friendsList=friendsList.filter(f=>f!==name);saveFriends();if(sec==='friends')menu()}
-function friendsHTML(){
- const q=($('frQ')&&$('frQ').value)||'';
- const net=(window._mpOnline||[]).map(p=>p.u);
- const lobby=(S&&S.ps?S.ps.map(p=>p[1]):[]);
- const uniq=[...new Set(net.concat(lobby).concat(friendsList))];
- const sug=uniq.filter(n=>n&&fuzz(n,q)&&n!==myName).slice(0,15);
- const fl=friendsList.filter(n=>!q||fuzz(n,q));
- const onSet=new Set(net);
- return `<h2>ARKADAŞLAR</h2>
- <div class="st">Çevrimiçi (sunucuda): <b>${net.length}</b> · WS: ${(cfg.wsUrl||'yok').replace(/^wss?:\/\//,'').slice(0,40)}</div>
- <input id="frQ" placeholder="İsim ara — benzer isimler de gelir" value="${esc(q)}" oninput="menu()" style="width:100%;margin:6px 0">
- <div class="po"><b>Öneriler / online</b><br>${sug.map(n=>`<button onclick="addFriend('${esc(n)}')">${onSet.has(n)?'🟢':'➕'} ${esc(n)}</button>`).join(' ')||'—'}</div>
- <div class="po"><b>Listem (${fl.length})</b>${fl.map(n=>`<div class="li" style="display:flex;justify-content:space-between"><span>${onSet.has(n)?'🟢':'⚪'} ${esc(n)}</span><button onclick="remFriend('${esc(n)}')">Sil</button></div>`).join('')||'<div class="st">Arkadaş yok</div>'}</div>
- <input id="frAdd" placeholder="İsimle ekle" maxlength="16"><button class="cta" onclick="addFriend(($('frAdd')||{}).value)">Ekle</button>
- <p class="st">Sadece solo (arkadaş/sunucu yok) botlarla oynanır. MP için Ayarlar→WS URL.</p>`;
-}
-function genCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<6;i++)o+=c[Math.random()*c.length|0];return o}
-function serversHTML(){
- const pub=(window._mpRooms&&window._mpRooms.length)?window._mpRooms:listPublicServers();
- return `<h2>SUNUCULAR</h2>
- <div class="po"><b>Sunucu kur</b>
-  <input id="svName" value="${esc(serverCfg.name)}" placeholder="Sunucu adı" maxlength="24">
-  <div class="st">Oyuncu limiti <input id="svMax" type="number" min="2" max="32" value="${serverCfg.max}" style="width:60px"></div>
-  <label><input type="checkbox" id="svPub" ${serverCfg.pub?'checked':''}> Halka açık</label>
-  <label><input type="checkbox" id="svPriv" ${!serverCfg.pub?'checked':''}> Özel (kod ile)</label>
-  <label><input type="checkbox" id="svMods" ${serverCfg.mods?'checked':''}> Mod açık</label>
-  <label><input type="checkbox" id="svChat" ${serverCfg.chat?'checked':''}> Sohbet açık</label>
-  <label><input type="checkbox" id="svInf" ${serverCfg.infinite?'checked':''}> Sonsuz açık (boş kalsa da ayakta)</label>
-  <div class="st">Katılma seviyesi (yeni oyuncular)</div>
-  <select id="svLevel"><option value="normal" ${serverCfg.level==='normal'?'selected':''}>Normal — sadece oyna/sohbet</option>
-  <option value="upper" ${serverCfg.level==='upper'?'selected':''}>Üst seviye — komut (mod yok)</option>
-  <option value="comod" ${serverCfg.level==='comod'?'selected':''}>Yan moderatör</option></select>
-  <button class="cta" onclick="hostServer()">🚀 Sunucu Kur</button>
- </div>
- <div class="po"><b>Koda katıl</b>
-  <input id="svJoin" placeholder="ODA KODU" maxlength="8" style="text-transform:uppercase">
-  <button class="cta b" onclick="joinServer(($('svJoin')||{}).value)">Katıl</button>
- </div>
- <div class="po"><b>Halka açık odalar</b>
-  ${pub.length?pub.map(p=>`<div class="li"><b>${esc(p.name)}</b> <small>${p.n||0}/${p.max}</small> · <code>${p.code}</code>
-  <button onclick="joinServer('${p.code}')">Katıl</button></div>`).join(''):'<div class="st">Şu an açık oda yok (aynı tarayıcı/ağ BroadcastChannel)</div>'}
-  <button onclick="menu()">Yenile</button>
- </div>
- <div class="st">Host: sen simülasyonu çalıştırırsın. Diğerleri oda kodu ile katılır (aynı cihazda sekme veya aynı origin).</div>
- <div class="st">Komutlar (host/mod): /kick isim · /ban isim · /say msg · /pause · /resume · /close · /limit N · /chat on|off · /mod isim · /unmod isim</div>`;
-}
-function listPublicServers(){try{const a=JSON.parse(localStorage.getItem('tw_rooms')||'[]');const now=Date.now();return a.filter(r=>now-(r.t||0)<120000&&r.pub)}catch(e){return[]}}
-function publishRoom(info){try{let a=JSON.parse(localStorage.getItem('tw_rooms')||'[]');a=a.filter(r=>r.code!==info.code&&Date.now()-(r.t||0)<120000);a.unshift({...info,t:Date.now()});localStorage.setItem('tw_rooms',JSON.stringify(a.slice(0,30)))}catch(e){}}
-function unpublishRoom(code){try{let a=JSON.parse(localStorage.getItem('tw_rooms')||'[]').filter(r=>r.code!==code);localStorage.setItem('tw_rooms',JSON.stringify(a))}catch(e){}}
-
-// BroadcastChannel net for multi-tab multiplayer
-const TWBus={ch:null,handlers:[],init(){try{this.ch=new BroadcastChannel('tw_mp_v1');this.ch.onmessage=e=>this.handlers.forEach(h=>{try{h(e.data)}catch(err){}})}catch(e){this.ch=null}},
- send(o){if(this.ch)try{this.ch.postMessage(o)}catch(e){}},
- on(fn){this.handlers.push(fn)}
-};
-TWBus.init();
-
-function ensureMpWs(cb){
- const url=(cfg.wsUrl||'').trim();
- if(!url){say('❌ Ayarlar\'a uzak WebSocket URL gir (wss://...). Ücretsiz kendi sunucun: tw-server.js');cb&&cb(null);return}
- if(window._mpWs&&window._mpWs.readyState===1){cb&&cb(window._mpWs);return}
- try{
-  const w=new WebSocket(url);
-  window._mpWs=w;window._mpRemotes={};
-  w.onopen=()=>{say('🌐 Multiplayer sunucusuna bağlandı');cb&&cb(w)};
-  w.onmessage=ev=>{try{onMpMsg(JSON.parse(ev.data))}catch(e){}};
-  w.onclose=()=>{say('Multiplayer bağlantısı koptu');if(isHost)unpublishRoom(roomCode)};
-  w.onerror=()=>say('WS bağlantı hatası — URL doğru mu?');
-  setTimeout(()=>{if(w.readyState!==1)say('WS zaman aşımı')},4000);
- }catch(e){say('WS açılamadı: '+e.message);cb&&cb(null)}
-}
-function onMpMsg(d){if(!d||!d.t)return;
- if(d.t==='presence'){window._mpOnline=d.list||[];if(sec==='friends')menu();return}
- if(d.t==='room_list'){window._mpRooms=d.rooms||[];if(sec==='servers')menu();return}
- if(d.t==='room_ok'){say('✅ Oda hazır: '+d.code+' · oyuncu '+d.n);return}
- if(d.t==='err'){say('❌ '+d.m);return}
- // Host: client mesajı
- if(isHost&&d.t==='c2h'&&d.code===roomCode&&d.u){
-  const h=window._mpRemotes[d.u];if(h&&d.m)try{h(d.m)}catch(e){}
-  return;
- }
- // Host: join request
- if(isHost&&d.t==='join_req'&&d.code===roomCode){
-  if(!LOCAL)return;
-  const nReal=[...LOCAL._cs].filter(c=>c.u&&!c.bot).length;
-  if(nReal>=(serverCfg.max||8)){window._mpWs.send(JSON.stringify({t:'err',to:d.u,m:'Sunucu dolu'}));return}
-  const uname=d.u;
-  if(window._mpRemotes[uname])return;
-  const handle=LOCAL.add(msg=>{
-   // host -> this client only
-   try{window._mpWs.send(JSON.stringify({t:'h2c',code:roomCode,to:uname,m:JSON.parse(msg.data)}))}catch(e){}
-  },{remote:true,u:uname});
-  window._mpRemotes[uname]=handle;
-  // set name via fake login+join
-  try{handle({t:'login',u:uname,p:'mp'});handle({t:'join',role:d.role||'cit'})}catch(e){}
-  window._mpWs.send(JSON.stringify({t:'join_ok',code:roomCode,to:uname,cfg:serverCfg}));
-  say('👤 Gerçek oyuncu katıldı: '+uname);
-  return;
- }
- // Client: state from host
- if(!isHost&&d.t==='h2c'&&d.code===roomCode&&(!d.to||d.to===myName)){
-  try{onMsg({data:JSON.stringify(d.m)})}catch(e){}
-  return;
- }
- if(!isHost&&d.t==='join_ok'&&d.code===roomCode&&d.to===myName){
-  myRank=(d.cfg&&d.cfg.level)||'normal';
-  if(myRank==='comod')myRank='comod';else if(myRank==='upper')myRank='upper';else myRank='player';
-  say('✅ Gerçek sunucuya katıldın · yetki: '+myRank);
-  mode='client';
-  return;
- }
- if(d.t==='chat'&&d.code===roomCode&&chatEnabled)say('💬 '+(d.u||'?')+': '+d.tx);
- if(d.t==='kick'&&d.code===roomCode&&d.u===myName){say('⛔ Atıldın');toMenu()}
- if(d.t==='close'&&d.code===roomCode){say('🛑 Sunucu kapandı');if(!isHost)toMenu()}
- if(d.t==='pause'&&d.code===roomCode){srvPaused=!!d.on;say(srvPaused?'⏸ Duraklatıldı':'▶ Devam')}
- if(d.t==='cmd'&&d.code===roomCode&&isHost){if(typeof handleServerCmd==='function')handleServerCmd(d.u,d.line);else if(window.handleServerCmd)window.handleServerCmd(d.u,d.line)}
-}
-function hostServer(){
- serverCfg.name=(($('svName')||{}).value||'Sunucu').slice(0,24);
- serverCfg.max=Math.max(2,Math.min(32,+(($('svMax')||{}).value)||8));
- serverCfg.pub=!!($('svPub')&&$('svPub').checked);
- if($('svPriv')&&$('svPriv').checked)serverCfg.pub=false;
- serverCfg.mods=!!($('svMods')&&$('svMods').checked);
- serverCfg.chat=!!($('svChat')&&$('svChat').checked);
- serverCfg.infinite=!!($('svInf')&&$('svInf').checked);
- serverCfg.level=(($('svLevel')||{}).value)||'normal';
- if(!(cfg.wsUrl||'').trim()){say('Önce Ayarlar → Uzak WebSocket URL gir (tw-server.js)');return}
- ensureMpWs(w=>{
-  if(!w)return;
-  roomCode=genCode();serverCfg.code=roomCode;isHost=true;myRank='owner';chatEnabled=serverCfg.chat;srvPaused=false;
-  // BOTSUZ gerçek sunucu
-  mode='host';
-  if(LOCAL){/* reuse */} else {LOCAL=makeLocal({bots:false,noBots:true});}
-  if(!LOCAL)LOCAL=makeLocal({bots:false,noBots:true});
-  // host local player still uses LocalWS
-  if(!ws||mode==='host'){ws=new LocalWS(onMsg)}
-  window._mpRemotes={};
-  window._mpBroadcast=function(o){
-   try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'h2c',code:roomCode,m:o}))}catch(e){}
-  };
-  w.send(JSON.stringify({t:'room_create',code:roomCode,name:serverCfg.name,max:serverCfg.max,pub:serverCfg.pub,u:myName||'Host',cfg:serverCfg}));
-  w.send(JSON.stringify({t:'presence_set',u:myName||'Host',status:'host',code:roomCode}));
-  publishRoom({code:roomCode,name:serverCfg.name,max:serverCfg.max,pub:serverCfg.pub,n:1,host:myName});
-  say('🟢 GERÇEK sunucu kuruldu · Kod: '+roomCode+' · Bot YOK');
-  menu();
- });
-}
-function joinServer(code){
- code=String(code||'').trim().toUpperCase();if(code.length<4)return say('Kod gir');
- if(!(cfg.wsUrl||'').trim()){say('Ayarlar → WebSocket URL gerekli');return}
- if(!myName)myName=(($('u')||{}).value||'Oyuncu').slice(0,16);
- roomCode=code;isHost=false;
- ensureMpWs(w=>{
-  if(!w)return;
-  // client: mesajlar hosta
-  send=function(o){
-   if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'c2h',code:roomCode,u:myName,m:o}));
-  };
-  w.send(JSON.stringify({t:'room_join',code:roomCode,u:myName,role:roleK,max:32}));
-  w.send(JSON.stringify({t:'join_req',code:roomCode,u:myName,role:roleK}));
-  w.send(JSON.stringify({t:'presence_set',u:myName,status:'play',code:roomCode}));
-  say('🔗 Gerçek odaya bağlanılıyor: '+code);
- });
-}
-function onBusMsg(d){/* legacy BroadcastChannel — yedek */if(!d||!d.t)return;if(d.t==='chat'&&d.code===roomCode)say('💬 '+(d.u||'?')+': '+d.tx)}
-window.hostServer=hostServer;window.joinServer=joinServer;window.addFriend=addFriend;window.remFriend=remFriend;
-function handleServerCmd(who,line){
- const rank=(who===myName&&isHost)?'owner':(who===myName?myRank:'player');
- const parts=String(line||'').trim().split(/\s+/);const cmd=(parts[0]||'').toLowerCase();
- const canCmd=rank==='owner'||rank==='comod'||rank==='upper'||(isHost&&who===myName);
- const canMod=rank==='owner'||rank==='comod'||(isHost&&who===myName);
- if(!canCmd){say('Yetkin yok');return}
- if(cmd==='/kick'&&parts[1]){
-  try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'kick',code:roomCode,u:parts[1]}))}catch(e){}
-  say('Kick: '+parts[1]);
- }else if(cmd==='/ban'&&parts[1]&&canMod){
-  try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'kick',code:roomCode,u:parts[1]}))}catch(e){}
-  say('Ban: '+parts[1]);
- }else if(cmd==='/say'){
-  const tx=parts.slice(1).join(' ');
-  try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'chat',code:roomCode,u:'[SRV]',tx}))}catch(e){}
-  say(tx);
- }else if(cmd==='/pause'){
-  srvPaused=true;
-  try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'pause',code:roomCode,on:true}))}catch(e){}
-  say('⏸ Duraklatıldı');
- }else if(cmd==='/resume'){
-  srvPaused=false;
-  try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'pause',code:roomCode,on:false}))}catch(e){}
-  say('▶ Devam');
- }else if(cmd==='/close'&&(rank==='owner'||isHost)){
-  try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'close',code:roomCode}))}catch(e){}
-  try{unpublishRoom(roomCode)}catch(e){}
-  say('Sunucu kapatıldı');
- }else if(cmd==='/limit'&&parts[1]&&(rank==='owner'||isHost)){
-  serverCfg.max=+parts[1]||8;say('Limit '+serverCfg.max);
- }else if(cmd==='/chat'&&parts[1]){
-  chatEnabled=parts[1]==='on';serverCfg.chat=chatEnabled;say('Chat '+(chatEnabled?'açık':'kapalı'));
- }else if(cmd==='/mod'&&parts[1]&&canMod){
-  say('Mod verildi: '+parts[1]);
-  try{if(window._mpWs&&window._mpWs.readyState===1)window._mpWs.send(JSON.stringify({t:'chat',code:roomCode,u:'[SRV]',tx:parts[1]+' moderatör'}))}catch(e){}
- }else if(cmd==='/unmod'&&parts[1]&&(rank==='owner'||isHost)){
-  say('Mod alındı: '+parts[1]);
- }else{
-  say('Komutlar: /kick /ban /say /pause /resume /close /limit /chat /mod /unmod');
- }
-}
-window.handleServerCmd=handleServerCmd;
-window.friendsHTML=friendsHTML;window.serversHTML=serversHTML;
-
-
-function useLocal(){if(mode)return;mode='local';try{mapVariant=localStorage.getItem('tw_map')||mapVariant||'default';window.mapVariant=mapVariant}catch(e){};LOCAL=makeLocal();ws=new LocalWS(onMsg);$('conn').textContent='Solo / çevrimdışı: botlarla oynuyorsun. Gerçek oyuncu için SUNUCULAR + WS URL.'}
-function connectRemote(){
- const url=(cfg.wsUrl||'').trim()||((/^https?:$/.test(location.protocol))?((location.protocol=='https:'?'wss://':'ws://')+location.host):'');
- if(!url){useLocal();return}
- let ok=false;
- try{
-  const w=new WebSocket(url);
-  w.onopen=()=>{ok=true;if(!mode||mode==='local'){mode='online';ws=w;$('conn').textContent='🌐 Uzak sunucuya bağlı: '+url.replace(/^wss?:\/\//,'')}};
-  w.onmessage=onMsg;
-  w.onerror=()=>{if(!ok){console.warn('WS fail');useLocal()}};
-  w.onclose=()=>{if(!ok)useLocal();else{$('conn').textContent='Bağlantı koptu — çevrimdışıya düşülüyor';setTimeout(()=>{if(mode==='online'){mode='';useLocal()}},500)}};
-  setTimeout(()=>{if(!ok)useLocal()},2500);
- }catch(e){useLocal()}
-}
-try{connectRemote()}catch(e){useLocal()}
-window.connectRemote=connectRemote;
-
+function useLocal(){if(mode)return;mode='local';try{mapVariant=localStorage.getItem('tw_map')||mapVariant||'default';window.mapVariant=mapVariant}catch(e){};LOCAL=makeLocal();ws=new LocalWS(onMsg);$('conn').textContent='Çevrimdışı mod: botlarla oynuyorsun (hesap bu tarayıcıda saklanır)'}
+try{if(!/^https?:$/.test(location.protocol))throw 0;const w=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host);let ok=false;w.onopen=()=>{ok=true;if(!mode){mode='online';ws=w;$('conn').textContent='Online sunucuya bağlı'}};w.onmessage=onMsg;w.onerror=()=>{if(!ok)useLocal()};w.onclose=()=>{if(!ok)useLocal();else say('Sunucu bağlantısı koptu')};setTimeout(()=>{if(!ok)useLocal()},1500)}catch(e){useLocal()}
 /* arka plan (menü) */
 const bgc=$('bg'),bx_=bgc.getContext('2d'),drops=Array.from({length:180},()=>({x:Math.random(),y:Math.random(),s:.5+Math.random()}));
 function bgDraw(){const w=bgc.width=innerWidth,h=bgc.height=innerHeight,t=clk;let g=bx_.createLinearGradient(0,0,0,h);g.addColorStop(0,'#10161d');g.addColorStop(.6,'#2a3641');g.addColorStop(1,'#1a2318');bx_.fillStyle=g;bx_.fillRect(0,0,w,h);
@@ -2116,13 +1762,13 @@ function spawnJobCar(){
  if(Wd.studio&&Math.hypot(me.x-Wd.studio.x,me.z-Wd.studio.z)<14){sx=Wd.studio.x+16;sz=Wd.studio.z}
  vehG.position.set(sx,0,sz);sc.add(vehG);
  veh={x:sx,z:sz,yaw:yaw,in:false,job:true,owner:meId,st:{id:'job_'+role,spd:34,arm:72,hp:150,spec:role==='medic'?'medic':role==='met'?'radar':'',n:label},windMax:100};
-
+ vehFuel=100;vehHp=150;vehSpd=0;
  vehId='job_'+role;vehHp=150;vehSpd=0;vehState={tire:1,eng:1,lights:false,siren:false,interior:false};
  say('🚗 '+label+' hazır — E: bin · F: far · H: siren · V: iç kamera');
 }
 
 function spawnMyCar(){if(!Wd||!playing)return;const shop=(PR&&PR.shop)||window.__SHOP||{};const own=(PR&&PR.own)||[];const cars=own.filter(id=>shop[id]&&shop[id].car);if(!cars.length){say('Sahip olduğun araba yok');return}if(veh&&vehG)return;const id=cars[cars.length-1];const st=carStats(id);if(!st){say('Araç verisi okunamadı');return}
- vehId=id;vehHp=st.hp;vehSpd=0;vehState.tire=1;vehState.eng=1;
+ vehId=id;vehHp=st.hp;vehSpd=0;vehFuel=st.spec==='truck'?140:st.spec==='offroad'?75:100;vehState.tire=1;vehState.eng=1;
  const n=parseInt(id.replace(/\D/g,''),10)||1;
  const cols=[0x1565c0,0xc62828,0x2e7d32,0xf57f17,0x37474f,0x6a1b9a,0x00838f,0x4e342e,0xb71c1c,0x1a237e,0x004d40,0xe65100,0x263238,0x4a148c,0x006064,0x3e2723,0x880e4f,0x212121,0xbf360c,0x0d47a1];
  const col=id==='atv'?0x2e7d32:id==='truck'?0x5d4037:cols[(n-1)%20];
@@ -2194,6 +1840,9 @@ function updateVehicle(dt){
  vehSpd+=acc*maxSp*dt*(vehState.handbrake?.4:1);vehSpd*=(1-dt*(vehState.handbrake?1.1:1.6)*grip);
  if(Math.abs(vehSpd)<0.3&&!acc)vehSpd=0;
  vehSpd=Math.max(-maxSp*.4,Math.min(maxSp,vehSpd));
+ // yakıt
+ if(Math.abs(vehSpd)>1){const burn=(st.spec==='offroad'?.35:st.spec==='truck'?.55:.45)*Math.abs(vehSpd)*dt*.08;vehFuel=Math.max(0,vehFuel-burn);
+  if(vehFuel<=0){vehSpd*=.2;if(Math.random()<dt*.3)say('⛽ Yakıt bitti!')}}
 
  // drift: el frende / suda dönüş abartılır, yön kayar
  const drift=vehState.handbrake?2.2:(water>.3?1.6:1);
@@ -2243,14 +1892,7 @@ function updateVehicle(dt){
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;clk+=dt;
 requestAnimationFrame(loop);U.t.value=clk;
  // FPS
- if(isHost&&roomCode&&(clk%5<dt)){publishRoom({code:roomCode,name:serverCfg.name,max:serverCfg.max,pub:serverCfg.pub,n:(S&&S.n)||1,host:myName})}
  if(cfg.fps){const f=1/Math.max(.001,dt);fpsSm=fpsSm*.9+f*.1;const el=$('fps');if(el){el.classList.remove('hide');el.textContent=Math.round(fpsSm)+' FPS · gfx '+cfg.gfx}}
- // istemci lag self-check (MP)
- if(playing&&roomCode&&!isHost){window._lagStrikes=window._lagStrikes||0;window._lagSince=window._lagSince||0;
-  if(dt>0.35){if(!window._lagSince)window._lagSince=clk;window._lagStrikes++;
-   if(window._lagStrikes>8&&clk-window._lagSince>20){say('ERROR 1 : oyun nedenli kaynaklı donma / fps sorunu nedeniyle oyundan atıldın.');alert('ERROR 1 : oyun nedenli kaynaklı donma / fps sorunu nedeniyle oyundan atıldın.');playing=false;try{toMenu()}catch(e){}window._lagStrikes=0;window._lagSince=0}
-  }else if(dt<0.08){window._lagStrikes=Math.max(0,window._lagStrikes-1);if(window._lagStrikes===0)window._lagSince=0}}
-
  else{const el=$('fps');if(el)el.classList.add('hide')}
  if(!playing){bgDraw();return}if(!Wd||!S)return;
  // Freecam
@@ -2457,6 +2099,7 @@ facG.scale.y=S.fd?.15:1;facLight.visible=!S.fd;
  if(S.tor&&S.tor.stage&&S.tor.stage!==lastEfStage){const st=S.tor.stage;lastEfStage=st;
   flash=Math.max(flash,.55);say('🌪 Aşama: '+st.toUpperCase()+(S.tor.ef?(' · EF'+S.tor.ef):''));
   try{if(window.TWMod)window.TWMod.emit('ef_stage',{stage:st,ef:S.tor.ef})}catch(e){}}
+ const fuelLine=(veh&&veh.in)?`<div>⛽ Yakıt %${Math.round(vehFuel)} · HP ${Math.round(vehHp)}</div>`:'';
  const windLine=(S.sd!=null)?`<div class="st">🌬 Rüzgar yönü ${Math.round(((S.sd*180/Math.PI)+360)%360)}°</div>`:'';
  const trainLine=(window._train)?`<div class="st">🚂 Tren HP ${Math.round(window._train.hp)}${window._train.derailed?' · RAYDAN ÇIKTI':''}</div>`:'';
 
@@ -2467,7 +2110,7 @@ facG.scale.y=S.fd?.15:1;facLight.visible=!S.fd;
  ${liveLine}${phaseLine} · ${S.n} oyuncu${outb}
  ${(S.flood>.2)?` · 🌊 Sel %${Math.round(S.flood*100)}`:''}
  ${(()=>{const ld=lakeDepthAt(me.x,me.z);if(ld<.15)return'';const pct=Math.round(ld*100);return `<div style="color:#4fc3f7">💧 Su %${pct}${ld>.6?' · ⚠ boğulma riski':ld>.4?' · diz üstü':''}</div>`})()}
- ${vehLine}${citLine}${facLine}${relLine||""}${multiLine||""}${shelLine||""}${windLine||""}${trainLine||""}`;
+ ${vehLine}${fuelLine||""}${citLine}${facLine}${relLine||""}${multiLine||""}${shelLine||""}${windLine||""}${trainLine||""}`;
  // Ölüm / spectate
  if(S.al===false){
   $('dead').classList.remove('hide');
