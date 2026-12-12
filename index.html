@@ -1917,7 +1917,7 @@ window.friendsHTML=friendsHTML;window.serversHTML=serversHTML;
 
 function useLocal(){if(mode)return;mode='local';try{mapVariant=localStorage.getItem('tw_map')||mapVariant||'default';window.mapVariant=mapVariant}catch(e){};LOCAL=makeLocal();ws=new LocalWS(onMsg);$('conn').textContent='Solo / çevrimdışı: botlarla oynuyorsun. Gerçek oyuncu için SUNUCULAR + WS URL.'}
 function connectRemote(){
- const url=(cfg.wsUrl||'').trim()||((/^https?:$/.test(location.protocol))?((location.protocol=='https:'?'wss://':'ws://')+location.host):'');
+ const url=(cfg.wsUrl||'').trim();
  if(!url){useLocal();return}
  let ok=false;
  try{
