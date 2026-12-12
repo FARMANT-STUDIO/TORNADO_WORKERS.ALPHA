@@ -1,17 +1,4 @@
-<!DOCTYPE html><html lang="tr"><head><!-- Google Tag - Tornado Workers sayacı -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MMWNV7CH"></script><!-- Google Analytics - Tornado Workers direkt sayaç -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZH01XKDRVY"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-ZH01XKDRVY');
-</script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tornado Workers</title><style>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tornado Workers</title><style>
 :root{--pn:rgba(10,15,22,.8);--fg:#e8eef2;--ac:#ffb020;--bd:#2b3b4a;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0a0f14;color:var(--fg);font:14px 'Segoe UI',system-ui,sans-serif}
 #g,#bg{position:fixed;inset:0;width:100%;height:100%;display:block}#bg{z-index:1}.hide{display:none!important}
@@ -66,7 +53,7 @@ button{background:#1d2a35;color:var(--fg);border:1px solid #34475a;border-radius
 <span class="st">Scroll: zoom · Mod: yansıtıcılık/hız</span></div>
 <div id="comp" class="hide"><b>🖥 GÖZCÜ İSTASYONU — hava haritası</b><br><canvas id="cm" width="520" height="347" style="margin-top:6px;border:1px solid #444;cursor:crosshair"></canvas><div class="cb" id="cbx"></div><div class="st" id="cst"></div></div>
 <div id="wx" class="hide"><div style="display:flex;gap:10px"><div><b>🌐 Meteoroloji Haritası</b><br><canvas id="wc" width="520" height="347" style="margin-top:6px;border:1px solid #444"></canvas></div><div id="wl" style="padding-top:22px"></div></div><button onclick="wxClose()" style="margin-top:8px">Kapat</button></div>
-<div id="auth" class="ov"><div class="glass auth"><div class="logo">TORNADO<b>WORKERS</b></div><div class="st">Hortum İşçileri · çok oyunculu hortum simülasyonu</div><input id="u" placeholder="Kullanıcı adı" maxlength="16" autocomplete="username"><input id="p" type="password" placeholder="Şifre" autocomplete="current-password"><div id="err"></div>
+<div id="auth" class="ov"><div class="glass auth"><div class="logo">TORNADO<b>WORKfunction connectRemote(){ useLocal(); return; }ERS</b></div><div class="st">Hortum İşçileri · çok oyunculu hortum simülasyonu</div><input id="u" placeholder="Kullanıcı adı" maxlength="16" autocomplete="username"><input id="p" type="password" placeholder="Şifre" autocomplete="current-password"><div id="err"></div>
 <button class="cta" onclick="auth('login')">GİRİŞ YAP</button><button class="cta b" onclick="auth('reg')">HESAP OLUŞTUR</button><div id="conn" class="st">Bağlanıyor…</div></div></div>
 <div id="menu" class="ov hide"><div class="glass shell"><div class="side"><div class="logo">TORNADO<b>WORKERS</b></div><div class="st" id="who"></div><div id="nav"></div><div style="flex:1"></div><button onclick="location.reload()">⏏ Çıkış Yap</button></div><div class="main" id="mainp"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
@@ -99,7 +86,7 @@ function promptText(nearC){try{let pt=nearC?'Sağ tık: gözcü bilgisayarını 
  if(roleK=='eng'){const bi=(typeof nearBroken==='function'?nearBroken():-1);pt=bi>=0?'E: direği onar':(S&&S.fd&&Wd&&Math.hypot(me.x-Wd.fac.x,me.z-Wd.fac.z)<45?('E (art arda bas): tesisi onar %'+(S.rp||0)):'')}
  return pt||''}catch(e){return ''}}
 window.promptText=promptText;
-let cfg={sens:3,fov:70,vol:.35,gfx:1,invY:false,mmBig:false,tut:false,shadows:true,fps:false,lang:'tr',colorblind:false,mmLayers:{towns:true,warns:true,tor:true,scar:true},wsUrl:'wss://tornado-workers-alpha.onrender.com'};try{Object.assign(cfg,JSON.parse(localStorage.getItem('tw_cfg')||'{}'))}catch(e){}
+let cfg={sens:3,fov:70,vol:.35,gfx:1,invY:false,mmBig:false,tut:false,shadows:true,fps:false,lang:'tr',colorblind:false,mmLayers:{towns:true,warns:true,tor:true,scar:true},wsUrl:''};try{Object.assign(cfg,JSON.parse(localStorage.getItem('tw_cfg')||'{}'))}catch(e){}
 if(!cfg.mmLayers)cfg.mmLayers={towns:true,warns:true,tor:true,scar:true};
 try{if(cfg.colorblind)document.body.style.filter='url(#cb)'}catch(e){}
 
@@ -406,8 +393,76 @@ function menu(){const N=[['play','OYNA'],['servers','SUNUCULAR'],['friends','ARK
 <input id="wsUrl" style="width:100%" placeholder="wss://ornek.fly.dev" value="${esc(cfg.wsUrl||'')}" onchange="cfg.wsUrl=this.value.trim();sv()">
 <button onclick="cfg.wsUrl=(($('wsUrl')||{}).value||'').trim();sv();location.reload()">Kaydet ve yeniden bağlan</button>
 <p class="st">Boş bırak = çevrimdışı bot. Ücretsiz: Fly.io / Render / Railway free tier.</p>
-<p class="st">Otomatik kaydedilir · F5 checkpoint</p>`;
- if(sec=='about')h=`<h2>OYUN HAKKINDA</h2><p>Hortum gelmeden önce hazırlan, uyar, fotoğrafla, kaç. Meslek araçları ve satın alınan arabalar aktif.</p><p class="st">WASD hareket · Shift koş · Space zıpla · C eğil · Q telefon · M radar · R yayın · E araç bin/in · F fener · K canlı yayın · Gözcü bilgisayarına sağ tık · Fare: bakış (tıklayınca kilitlenir)</p>`;
+<p class="st">Otomatik kaydedilir · F5 checkpoint</p>
+<div class="po" style="margin-top:14px;max-height:420px;overflow:auto;line-height:1.45;font-size:13px">
+<h2 style="margin-top:0">📖 UZUN AÇIKLAMA — HER ŞEY</h2>
+
+<b>1) Bu oyun ne?</b><br>
+Tornado Workers, hortum (tornado) kovalama / hayatta kalma simülasyonu. Kasabada meslek seçersin: meteoroloji, gözcü, chaser, vatandaş, haberci, analizci, sağlıkçı, tamirci. Hortum iner, evler yıkılır, sel basar, sen ya uyarır ya kaçar ya fotoğraf çekersin.<br><br>
+
+<b>2) İki oyun modu</b><br>
+• <b>Solo (tek başına)</b> — WebSocket adresini boş bırakırsan veya sunucuya / arkadaşa katılmazsan: <b>botlarla</b> oynarsın. İnternet şart değil. Hesap ve ilerleme bu tarayıcıda saklanır.<br>
+• <b>Gerçek multiplayer</b> — Arkadaşlarınla aynı odada oynamak için küçük bir sunucu programı gerekir (<code>tw-server.js</code>). Bu program açıkken Ayarlar’a WebSocket adresini yazarsın. O zaman <b>bot yok</b>, sadece gerçek oyuncular.<br><br>
+
+<b>3) WebSocket (WS) nedir? Neden lazım?</b><br>
+Tarayıcıdaki HTML dosyası tek başına “internet sunucusu” olamaz. Birinin bilgisayarında (veya ücretsiz bir hostta) <code>node tw-server.js</code> çalışır. Her oyuncu tarayıcıdan bu adrese bağlanır:<br>
+<code>ws://IP:8080</code> veya internette <code>wss://adresin.com</code><br>
+Bağlantı koparsa veya adres yanlışsa multiplayer çalışmaz; oyun otomatik solo+bot’a düşer.<br><br>
+<b>Evde 2 PC:</b> Bir PC’de <code>node tw-server.js</code> → o PC’nin yerel IP’sini öğren (örn. 192.168.1.20) → ikiniz de Ayarlar’a <code>ws://192.168.1.20:8080</code> yazın → Kaydet ve yeniden bağlan.<br>
+<b>Sadece kendi PC test:</b> <code>ws://localhost:8080</code><br>
+<b>İnternetten uzak arkadaş:</b> Sunucuyu Fly.io / Render / Railway free tier’a koy → <code>wss://...</code> adresini paylaş.<br><br>
+
+<b>4) Sunucu kurma / katılma</b><br>
+Menü → <b>SUNUCULAR</b><br>
+• <b>Kur:</b> isim, oyuncu limiti, halka açık / özel, mod açık-kapalı, sohbet, sonsuz açık, katılma seviyesi (Normal / Üst / Yan moderatör). Kurunca 6 haneli <b>oda kodu</b> çıkar.<br>
+• <b>Katıl:</b> kodu yaz. Host simülasyonu çalıştırır; sen gerçek oyuncu olarak girersin.<br>
+• Halka açık odalar listede görünür (aynı WS’e bağlı olanlar).<br><br>
+<b>Yetkiler:</b><br>
+• Normal — oyna + sohbet<br>
+• Üst seviye — komut kullanır, mod yükleyemez<br>
+• Yan moderatör — kick/ban/mod<br>
+• Owner (kuran) — her şey, /close dahil<br><br>
+<b>Komutlar (oyunda Enter):</b><br>
+/kick isim · /ban isim · /say mesaj · /pause · /resume · /close · /limit N · /chat on|off · /mod isim · /unmod isim<br><br>
+
+<b>5) Arkadaş sistemi</b><br>
+Menü → <b>ARKADAŞLAR</b><br>
+• İsim yazınca <b>benzer isimler de</b> çıkar (tam eşleşme şart değil).<br>
+• Liste senin tarayıcında saklanır.<br>
+• 🟢 = o an aynı WebSocket sunucusunda online · ⚪ = listede ama offline<br>
+• Gerçek “online arkadaş” görmek için ikiniz de aynı WS’e bağlı olmalısınız. Steam gibi global değil; sizin sunucunuzdaki oyuncular görünür.<br><br>
+
+<b>6) Kontroller</b><br>
+WASD hareket · Shift koş · Space zıpla · C eğil · Fare bakış (tıklayınca kilit)<br>
+Q telefon · M radar · R yayın/uyarı · E araç bin-in · T araç çağır · F fener · K canlı yayın · V araç iç kamera · J klakson · B sığınak · F5 checkpoint · F6 freecam · Esc menü · Enter sohbet/komut<br>
+Gözcü bilgisayarına sağ tık · Scroll: radar zoom / araçta kamera uzaklığı<br><br>
+
+<b>7) Meslekler (kısa)</b><br>
+Met/Analiz — tesis + radar/uyarı · Gözcü — yerden işaret · Chaser — yaklaş, fotoğraf · Haber — yayın · Sağlık — iyileştir · Tamir — onarım · Vatandaş — hayatta kal, kasaba gez<br><br>
+
+<b>8) Araç / dünya</b><br>
+Mağazadan araba/ATV/kamyon al → oyunda T ile çağır → E ile bin. Hortum, sel, tren, yıkım, ıslak yol, bulut katmanları var. Solo’da botlar da aynı dünyada dolaşır.<br><br>
+
+<b>9) Anti-cheat (sunucuda)</b><br>
+Aşırı hız / ışınlanma / uçma benzeri hareket: önce yetki (rank/owner) kontrolü → şüpheliyse ~2 dk izleme → devam ederse <b>ERROR: 255</b> ile atılma.<br>
+Aşırı kasma/lag sürerse (~20 sn): <b>ERROR 1</b> donma/FPS nedeniyle atılma.<br><br>
+
+<b>10) Kayıt / ilerleme</b><br>
+Hesap, para, XP, fotoğraf galerisi, arkadaş listesi, ayarlar localStorage’da (bu tarayıcı). F5 tur içi checkpoint. Başka tarayıcı/PC = ayrı kayıt (sunucu kalıcı hesap tutmuyorsa).<br><br>
+
+<b>11) Performans</b><br>
+Ayarlar → Düşük / Orta / Yüksek · gölge aç-kapa · FPS sayacı · renk körü palet. Kasarsa grafiği düşür.<br><br>
+
+<b>12) Sık sorunlar</b><br>
+• “Arkadaş ekledim online görünmüyor” → Aynı WS URL + sunucu process açık mı?<br>
+• “Koda katılamıyorum” → Host odayı kurdu mu, kod doğru mu, firewall 8080?<br>
+• “Hâlâ bot var” → Solo’sun; odaya girmeden botlar normaldir.<br>
+• “Telefon açılmıyor” → Hard refresh; Q ile aç, uygulamaya tıkla.<br><br>
+
+<b>13) Dürüst özet</b><br>
+Bu sürüm güçlü bir <b>demo / alpha</b>. Solo keyifli; gerçek MP için <code>tw-server.js</code> şart. Global matchmaking yok — sizin kurduğunuz oda var. GitHub’da “aç-oyna demo” olarak paylaşmaya uygun; “bitmiş MMO” değil.<br>
+</div>`;
+ if(sec=='about')h=`<h2>OYUN HAKKINDA</h2><p>Hortum gelmeden önce hazırlan, uyar, fotoğrafla, kaç. Meslek araçları ve satın alınan arabalar aktif.</p><p class="st">WASD · Shift · Space · C · Q telefon · M radar · R · E araç · T çağır · F fener · K yayın · Enter sohbet. Detay: <b>Ayarlar → Uzun açıklama</b>.</p>`;
  if(sec=='titles')h=titlesHTML();$('mainp').innerHTML=h;$('who').innerHTML='Hoş geldin, <b>'+esc(myName)+'</b>'+(PR?'<br>Sv.'+PR.lv+' · 💰 $'+PR.money:'')}
 const TL=[{"n": "GENEL", "bg": "#3b4754", "bd": "#9fb3c8", "g": null, "t": [["🏁", "İlk Adım", "İlk turunu bitir", 1], ["👁", "Gözlemci", "Bir turda 3 paylaşım yap", 1], ["🏃", "Kaçak", "Hortuma 200 metre yaklaş ve hayatta kal", 1], ["🧳", "Yolcu", "Bir turda 2 farklı kasabaya git", 1], ["💪", "Dayanıklı", "Canın 20'nin altına düşsün ama ölme", 1], ["🔎", "Meraklı", "Radar, gözcü bilgisayarı ve telefonu bir turda hepsini aç", 1], ["🚶", "Yürüyüşçü", "Bir turda toplam 2000 metre yürü", 1], ["📱", "Telefon Bağımlısı", "Bir turda telefonu 10 kere aç", 1], ["⛅", "Hava Durumu Meraklısı", "Meteoroloji haritasını 3 kere aç", 1], ["🤫", "Sessiz", "Bir turda hiç ölmeden, hiç paylaşım yapmadan turu bitir", 1], ["🔦", "Gececi", "Fırtına anında feneri aç ve 30 saniye açık tut", 1], ["📸", "İlk Fotoğraf", "İlk hortum fotoğrafını çek", 1], ["🏘", "Kasaba Turisti", "4 kasabanın hepsini tek turda ziyaret et", 1], ["🛡", "Hayatta Kalan", "3 tur üst üste hayatta kal", 1], ["👟", "Koşucu", "Bir turda 30 saniye boyunca aralıksız koş", 1], ["🦁", "Korkusuz", "Hortum aktifken 1 dakika boyunca dışarıda kal", 1], ["🗺", "Harita Okuru", "Mini haritayı 5 kere açıp kapat", 0], ["🤝", "Sosyal", "Bir turda 5 farklı kişinin yayınını izle", 1], ["💵", "İlk Para", "İlk 100 dolarını kazan", 1], ["⭐", "Yeni Başlayan", "İlk seviyeni atla", 1]]}, {"n": "NADİR", "bg": "#1b4f93", "bd": "#4aa3ff", "g": null, "t": [["🚌", "Taşımacılık", "Gözcü odasından bir kasabaya hiç ölmeden yürü", 0], ["🌩", "Fırtına Fotoğrafçısı", "Bir turda 3 kere kadraj bonuslu fotoğraf çek", 1], ["🚨", "Erken Uyarı", "Hazırlık aşamasındayken doğru uyarı koy", 1], ["📡", "Canlı Yayıncı", "60 saniye yayın yap ve 3 izleyici topla", 1], ["🕊", "Sessiz Kahraman", "Hiç paylaşım yapmadan hayatta kal", 1], ["🌧", "Yağmur Adam", "Yağmur uyarısını doğru koy", 1], ["🧊", "Dolu Avcısı", "Dolu uyarısını doğru koy", 1], ["💨", "Hızlı Kaçış", "Hortum sana 100 metre yaklaşınca 10 saniyede 200 metre uzaklaş", 0], ["🌙", "Gece Nöbeti", "Fırtına sırasında 2 dakika boyunca tesisin dışında kal", 1], ["🩹", "Yardımsever", "Bir turda 1 yaralıyı iyileştir", 1], ["💰", "Para Avcısı", "Bir turda 500 dolar kazan", 1], ["✨", "XP Avcısı", "Bir turda 200 XP kazan", 1], ["🧭", "Doğru Yön", "Hortumun yönünü doğru tahmin edip paylaş", 0], ["📊", "Radar Ustası", "Radarı bir turda 5 kere aç", 1], ["🎞", "Kamera Ustası", "Bir turda 5 fotoğraf çek", 1], ["🚸", "Yol Gösteren", "Bir turda 2 kişiye güvenli yolu söyle ve onlar kurtulsun", 0], ["👀", "Fırtına İzleyici", "Hortumu 5 dakika boyunca gözünle takip et", 0], ["🌉", "Köprü Geçişi", "Bir turda nehirdeki köprüden 3 kere geç", 0], ["🏢", "Tesis Ziyaretçisi", "Bir turda tesise 3 kere gir çık", 1], ["🥉", "İlk Seviye 3", "Herhangi bir meslekte seviye 3'e ulaş", 1]]}, {"n": "SIRA DIŞI", "bg": "#592a87", "bd": "#c27bff", "g": null, "t": [["🎯", "Hortum Avcısı", "Hortuma 130 metreden yakın dur ve 10 saniye ölme", 1], ["🔮", "Kusursuz Tahmin", "Son tahminin doğru olsun ve hiç yanlışın olmasın", 1], ["🖌", "Harita Ressamı", "8 uyarı koy, hepsi doğru çıksın", 1], ["📢", "Fırtına Habercisi", "Hortum sana gelirken yayın yap ve ölme", 1], ["🧠", "EF Uzmanı", "3 tur üst üste EF tahminini doğru yap", 1], ["⚡", "Yıldırım Hızı", "Hortumdan 50 metre kaçış yap ve hayatta kal", 0], ["👑", "Gözcü Kralı", "Bir turda 12 uyarının tamamını kullan", 1], ["🔴", "Canlı Efsane", "Bir yayında 15 izleyiciye ulaş", 1], ["🖼", "Fotoğraf Ustası", "Bir fotoğraftan 500 dolardan fazla kazan", 1], ["🪨", "Enkazdan Kaçan", "Uçan enkaza 3 kere çarpmadan kurtul", 0], ["🌑", "Karanlıkta Kalan", "Fırtına sırasında fener olmadan 2 dakika hayatta kal", 1], ["🐺", "Tek Başına", "Takımında kimse yokken bir turu tek başına bitir", 0], ["⏱", "Hızlı Analiz", "Analiz yaptıktan 10 saniye sonra hortum dediğin yere varsın", 0], ["🏰", "Kasaba Koruyucusu", "Bir kasabayı hortumdan hiç hasarsız kurtar", 0], ["🚀", "Sprint Ustası", "Sprint ile 1000 metre koş", 1], ["🧘", "Zamanlama Ustası", "Hortum tam geçerken 5 saniye boyunca hareketsiz kal ve ölme", 1], ["🔁", "İki Kasaba", "Aynı turda 2 kasabada da uyarı ver", 1], ["🎥", "Yayın Maratonu", "Bir turda toplam 3 dakika yayın yap", 1], ["📝", "Hasar Raportörü", "Bir turda 5 farklı hasarlı evi paylaş", 1], ["🥈", "Seviye 4", "Herhangi bir meslekte seviye 4'e ulaş", 1]]}, {"n": "KURTARICI", "bg": "#1d6b3b", "bd": "#4cd97b", "g": null, "t": [["😇", "Koruyucu Melek", "Bir turda 3 yaralıyı iyileştir", 1], ["🚩", "Tahliye Lideri", "Senin uyarınla 5 kişi kurtulsun", 0], ["⛑", "Son Sığınak", "Tesis yıkılırken ölme ve 2 kişiyi kurtar", 0], ["💔", "Fedakar", "Birini kurtarırken kendin öl", 0], ["🏥", "Sağlık Ekibi", "Bir turda 5 kişiyi iyileştir", 1], ["🛣", "Yol Açan", "Tehlikeli yoldan kaçan 3 kişiyi güvenli yola yönlendir", 0], ["🧱", "Enkaz Kurtarıcısı", "Yıkılan evden 2 kişiyi çıkar", 0], ["🕯", "Sakinleştirici", "Hortum sırasında 3 kişiyi sakinleştir, yani onlara uyarı gönder ve onlar kurtulsun", 0], ["🪢", "Köprü Kurtarma", "Köprüde mahsur kalan 1 kişiyi kurtar", 0], ["🔭", "Gece Kurtarma", "Gece, fırtına sırasında 1 kişiyi kurtar", 0], ["⛺", "Çadır Kurucu", "Sağlık çadırı kur ve 3 kişiyi orada iyileştir", 1], ["🔧", "Tesis Kurtarıcısı", "Yıkılan tesisi tamir edip meslekleri tekrar aç", 1], ["🚰", "Su Taşıyan", "Fırtınadan sonra 3 kişiye yardım et", 0], ["🧰", "İlk Yardım Ustası", "10 tur boyunca toplam 20 kişiyi iyileştir", 1], ["🛖", "Güvenli Bölge", "Güvenli bölge oluştur ve 4 kişi oraya sığınsın", 0], ["⏳", "Son Dakika", "Hortum 10 metre yakındayken birini kurtar", 0], ["🫂", "Takım Oyuncusu", "Bir turda hiç tek başına oynama, hep birinin yanında ol ve turu bitir", 0], ["👂", "Herkesi Dinleyen", "Bir turda 3 farklı mesleğin yayınını dinleyip ona göre hareket et", 0], ["🧒", "Kayıp Çocuk", "Kasabada kaybolan bir oyuncuyu bul ve güvenli bölgeye götür", 0], ["🦸", "Kahraman", "Bir turda hem iyileştir, hem uyarı ver, hem kurtar, hem de hayatta kal", 0]]}, {"n": "HAYALPEREST", "bg": "#a0620a", "bd": "#ffd54a", "g": "#4a2c00", "t": [["🌀", "Hortumun Gözü", "Chaser ile çekirdeğe gir, fotoğraf çek, sağ çık", 0], ["🌪", "Fırtına Efsanesi", "Aynı turda doğru tahmin + doğru uyarı + 10 izleyici + hayatta kal", 0], ["🎖", "Fırtına Komutanı", "Bir turda bütün sunucuyu senin alarmınla hareket ettir", 0], ["☄", "Kıyamet Yayını", "Kıyamet Yayını ile 20 izleyiciye ulaş", 0], ["♾", "Ölümsüz", "EF5 hortumunda hiç hasar almadan turu bitir", 1], ["⚔", "Tek Kişilik Ordu", "Tek başına bir kasabayı tamamen tahliye et", 0], ["🕰", "Zaman Bükücü", "Hortumu yavaşlatıp bir kasabayı kurtar", 0], ["🪄", "Geleceği Gören", "Analizci olarak 3 tur üst üste gelecek tahminin tam doğru çıksın", 0], ["🌐", "Harita Tanrısı", "Bir turda haritadaki herkesin yerini doğru tahmin et", 0], ["💃", "Fırtına Dansı", "Hortumun etrafında 30 saniye boyunca ölmeden dön", 1], ["🏅", "Efsane Kurtarıcı", "Bir turda 10 kişiyi kurtar", 0], ["📷", "Yıldırım Çarpması", "Fırtına sırasında şimşek çakarken fotoğraf çek", 0], ["🏜", "Kayıp Şehir", "Haritanın en uzak köşesine git ve hortumu oradan izle", 1], ["🗿", "Sessiz Efsane", "Hiç konuşmadan, hiç yayın yapmadan 5 tur üst üste hayatta kal", 1], ["💎", "Para Kralı", "Bir turda 2000 dolar kazan", 1], ["🥇", "Seviye 5 Ustası", "Bir meslekte seviye 5'e ulaş", 1], ["🎭", "Bütün Meslekler", "8 mesleğin hepsinde en az 1 tur oyna ve hepsinde hayatta kal", 1], ["💯", "100 Tur", "Toplam 100 tur oyna", 1], ["🏆", "Fırtına Avcısı Kralı", "10 tur boyunca her turda hortum fotoğrafı çek", 1], ["🌟", "Tornado Workers Efsanesi", "Bütün Hayalperest ünvanlarının yarısını topla", 1]]}],TNAME=TL.flatMap(c=>c.t.map(q=>q[1]));
 function titlesHTML(){const own=new Set((PR&&PR.tt)||[]);let id=0,h='<h2>ÜNVANLAR</h2><div class="st">Kazanılan: '+own.size+'/100 · 🔒 kazanılabilir · ⏳ takibi henüz yapılmadı</div>';
@@ -1917,7 +1972,7 @@ window.friendsHTML=friendsHTML;window.serversHTML=serversHTML;
 
 function useLocal(){if(mode)return;mode='local';try{mapVariant=localStorage.getItem('tw_map')||mapVariant||'default';window.mapVariant=mapVariant}catch(e){};LOCAL=makeLocal();ws=new LocalWS(onMsg);$('conn').textContent='Solo / çevrimdışı: botlarla oynuyorsun. Gerçek oyuncu için SUNUCULAR + WS URL.'}
 function connectRemote(){
- const url=(cfg.wsUrl||'').trim();
+ const url=(cfg.wsUrl||'').trim()||((/^https?:$/.test(location.protocol))?((location.protocol=='https:'?'wss://':'ws://')+location.host):'');
  if(!url){useLocal();return}
  let ok=false;
  try{
