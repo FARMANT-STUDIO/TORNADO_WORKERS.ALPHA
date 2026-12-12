@@ -86,7 +86,7 @@ function promptText(nearC){try{let pt=nearC?'Sağ tık: gözcü bilgisayarını 
  if(roleK=='eng'){const bi=(typeof nearBroken==='function'?nearBroken():-1);pt=bi>=0?'E: direği onar':(S&&S.fd&&Wd&&Math.hypot(me.x-Wd.fac.x,me.z-Wd.fac.z)<45?('E (art arda bas): tesisi onar %'+(S.rp||0)):'')}
  return pt||''}catch(e){return ''}}
 window.promptText=promptText;
-let cfg={sens:3,fov:70,vol:.35,gfx:1,invY:false,mmBig:false,tut:false,shadows:true,fps:false,lang:'tr',colorblind:false,mmLayers:{towns:true,warns:true,tor:true,scar:true},wsUrl:''};try{Object.assign(cfg,JSON.parse(localStorage.getItem('tw_cfg')||'{}'))}catch(e){}
+let cfg={sens:3,fov:70,vol:.35,gfx:1,invY:false,mmBig:false,tut:false,shadows:true,fps:false,lang:'tr',colorblind:false,mmLayers:{towns:true,warns:true,tor:true,scar:true},wsUrl:'wss://tornado-workers-alpha.onrender.com'};try{Object.assign(cfg,JSON.parse(localStorage.getItem('tw_cfg')||'{}'))}catch(e){}
 if(!cfg.mmLayers)cfg.mmLayers={towns:true,warns:true,tor:true,scar:true};
 try{if(cfg.colorblind)document.body.style.filter='url(#cb)'}catch(e){}
 
